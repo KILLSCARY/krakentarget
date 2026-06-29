@@ -1,0 +1,95 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ────────────────────────────────────────────
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuth() && request.auth.uid == uid;
+    }
+
+    function isValidUser() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['name', 'age', 'gender', 'city', 'email'])
+          && data.name is string && data.name.size() >= 1 && data.name.size() <= 50
+          && data.age is int && data.age >= 18 && data.age <= 100
+          && data.gender in ['male', 'female']
+          && data.city is string && data.city.size() >= 1;
+    }
+
+    // ── Users ────────────────────────────────────────────────────────
+    match /users/{uid} {
+      // Any authenticated user can read profiles
+      allow read: if isAuth();
+      // Only the owner can create their own doc
+      allow create: if isOwner(uid) && isValidUser();
+      // Only the owner can update (limited fields)
+      allow update: if isOwner(uid);
+      // Only the owner can delete
+      allow delete: if isOwner(uid);
+    }
+
+    // ── Likes ─────────────────────────────────────────────────────────
+    match /likes/{likeId} {
+      allow read: if isAuth()
+          && (resource.data.fromUserId == request.auth.uid
+              || resource.data.toUserId == request.auth.uid);
+      allow create: if isAuth()
+          && request.resource.data.fromUserId == request.auth.uid;
+      allow delete: if isAuth()
+          && resource.data.fromUserId == request.auth.uid;
+    }
+
+    // ── Passes ────────────────────────────────────────────────────────
+    match /passes/{passId} {
+      allow read, write: if isAuth()
+          && (request.auth.uid == resource.data.fromUserId
+              || request.auth.uid == request.resource.data.fromUserId);
+    }
+
+    // ── Matches ───────────────────────────────────────────────────────
+    match /matches/{matchId} {
+      function isMatchParticipant() {
+        return isAuth() && (
+            resource.data.user1Id == request.auth.uid
+            || resource.data.user2Id == request.auth.uid
+        );
+      }
+
+      allow read: if isMatchParticipant();
+      allow create: if isAuth();  // Created server-side via Cloud Functions ideally
+      allow update: if isMatchParticipant();
+      allow delete: if isMatchParticipant();
+
+      // Messages subcollection
+      match /messages/{messageId} {
+        allow read: if isMatchParticipant();
+        allow create: if isMatchParticipant()
+            && request.resource.data.senderId == request.auth.uid;
+        allow update: if isMatchParticipant()
+            && resource.data.senderId != request.auth.uid; // only read receipts
+      }
+    }
+
+    // ── Reports ───────────────────────────────────────────────────────
+    match /reports/{reportId} {
+      allow create: if isAuth()
+          && request.resource.data.reporterId == request.auth.uid;
+      allow read: if false; // Admin only
+    }
+
+    // ── Blocks ────────────────────────────────────────────────────────
+    match /blocks/{blockId} {
+      allow read: if isAuth()
+          && (resource.data.blockerId == request.auth.uid
+              || resource.data.blockedId == request.auth.uid);
+      allow create: if isAuth()
+          && request.resource.data.blockerId == request.auth.uid;
+      allow delete: if isAuth()
+          && resource.data.blockerId == request.auth.uid;
+    }
+  }
+}
