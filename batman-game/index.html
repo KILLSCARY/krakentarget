@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Бэтмен против вирусов</title>
+<style>
+  :root { --bg:#07080d; --fg:#f2f2f2; --accent:#ffd21f; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow:hidden; touch-action:none; }
+  #wrap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  canvas { background:#11131c; max-width:100vw; max-height:100vh; box-shadow:0 0 40px #000; }
+  #overlay { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; background:rgba(5,6,10,.82); padding:16px; box-sizing:border-box; }
+  #overlay h1 { color:var(--accent); font-size:clamp(28px,6vw,56px); margin:0 0 8px; letter-spacing:2px; text-shadow:0 0 18px #ffd21f66; }
+  #overlay p { max-width:560px; line-height:1.5; margin:6px 0; opacity:.9; }
+  #overlay button { margin-top:18px; font-size:22px; padding:12px 34px; border:0; border-radius:10px;
+    background:var(--accent); color:#111; font-weight:700; cursor:pointer; }
+  .hidden { display:none !important; }
+  #touch { position:fixed; inset:0; pointer-events:none; }
+  #stick { position:absolute; left:24px; bottom:24px; width:130px; height:130px; border-radius:50%;
+    background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.2); pointer-events:auto; }
+  #knob { position:absolute; left:40px; top:40px; width:50px; height:50px; border-radius:50%; background:rgba(255,210,31,.55); }
+  #fire { position:absolute; right:28px; bottom:40px; width:96px; height:96px; border-radius:50%;
+    background:rgba(255,210,31,.35); border:2px solid rgba(255,210,31,.7); pointer-events:auto;
+    display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; user-select:none; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="960" height="600"></canvas></div>
+
+<div id="touch" class="hidden">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="fire">БЭТАРАНГ</div>
+</div>
+
+<div id="overlay">
+  <h1>🦇 БЭТМЕН: ЭПИДЕМИЯ</h1>
+  <p>Готэм охвачен вирусом! Зомби охотятся на горожан, а в воздухе летают зелёные вирусы.</p>
+  <p><b>Подбегай к горожанам</b>, чтобы спасти их. <b>Бросай бэтаранги</b> в зомби и вирусы.
+     Собирай <b style="color:#4dff88">антидоты</b> — они лечат.</p>
+  <p>Управление: <b>WASD / стрелки</b> — бег, <b>мышь + клик</b> или <b>Пробел</b> — бэтаранг.<br>
+     На телефоне — джойстик и кнопка.</p>
+  <button id="start">ИГРАТЬ</button>
+</div>
+
+<script>
+(() => {
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const overlay = document.getElementById('overlay'), startBtn = document.getElementById('start');
+const isTouch = matchMedia('(pointer: coarse)').matches;
+
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
+}
+addEventListener('resize', fit); fit();
+
+// ---------- input ----------
+const keys = {};
+addEventListener('keydown', e => { keys[e.code] = true; if (e.code === 'Space') { e.preventDefault(); wantFire = true; } });
+addEventListener('keyup', e => { keys[e.code] = false; });
+let mouse = { x: W/2, y: H/2, active:false }, wantFire = false;
+function toCanvas(e) { const r = cv.getBoundingClientRect(); return { x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height }; }
+cv.addEventListener('mousemove', e => { const p = toCanvas(e); mouse.x=p.x; mouse.y=p.y; mouse.active=true; });
+cv.addEventListener('mousedown', e => { const p = toCanvas(e); mouse.x=p.x; mouse.y=p.y; mouse.active=true; wantFire = true; });
+
+// touch joystick
+const stick = document.getElementById('stick'), knob = document.getElementById('knob'), fireBtn = document.getElementById('fire');
+let joy = { x:0, y:0 }, stickId = null;
+function stickMove(t) {
+  const r = stick.getBoundingClientRect();
+  let dx = t.clientX - (r.left + r.width/2), dy = t.clientY - (r.top + r.height/2);
+  const m = Math.hypot(dx, dy), max = r.width/2;
+  if (m > max) { dx = dx/m*max; dy = dy/m*max; }
+  joy.x = dx/max; joy.y = dy/max;
+  knob.style.transform = `translate(${dx}px,${dy}px)`;
+}
+stick.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; stickId = t.identifier; stickMove(t); }, {passive:false});
+stick.addEventListener('touchmove', e => { e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === stickId) stickMove(t); }, {passive:false});
+stick.addEventListener('touchend', e => { joy.x = joy.y = 0; knob.style.transform = ''; stickId = null; });
+let fireHeld = false;
+fireBtn.addEventListener('touchstart', e => { e.preventDefault(); fireHeld = true; wantFire = true; }, {passive:false});
+fireBtn.addEventListener('touchend', () => { fireHeld = false; });
+
+// ---------- audio (tiny synth) ----------
+let ac = null;
+function beep(f, d = .08, type = 'square', v = .05, slide = 0) {
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), ac.currentTime + d);
+  g.gain.value = v; g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+}
+
+// ---------- world ----------
+const rand = (a, b) => a + Math.random() * (b - a);
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// city background: buildings around edges, streets
+const buildings = [];
+for (let i = 0; i < 26; i++) {
+  buildings.push({ x: rand(0, W), y: rand(0, H), w: rand(40, 90), h: rand(40, 90),
+    lights: Array.from({length: 6}, () => Math.random() < .35) });
+}
+
+let batman, civilians, zombies, viruses, rangs, pickups, particles, floaters;
+let score, saved, lost, wave, waveTimer, shake, state, spawnTimer, virusTimer, best = 0;
+try { best = +localStorage.getItem('bat_best') || 0; } catch (e) {}
+
+function reset() {
+  batman = { x: W/2, y: H/2, r: 16, hp: 100, dir: 0, cd: 0, inv: 0, speed: 230, t: 0 };
+  civilians = []; zombies = []; viruses = []; rangs = []; pickups = []; particles = []; floaters = [];
+  score = 0; saved = 0; lost = 0; wave = 1; waveTimer = 0; shake = 0;
+  spawnTimer = 0; virusTimer = 0;
+  startWave();
+}
+
+function edgePoint() {
+  const s = Math.floor(Math.random() * 4);
+  if (s === 0) return { x: rand(0, W), y: -30 };
+  if (s === 1) return { x: W + 30, y: rand(0, H) };
+  if (s === 2) return { x: rand(0, W), y: H + 30 };
+  return { x: -30, y: rand(0, H) };
+}
+
+function addCivilian() {
+  civilians.push({ x: rand(80, W-80), y: rand(80, H-80), r: 11, vx: 0, vy: 0, t: rand(0, 3),
+    color: ['#e86f6f','#6fa8e8','#e8c56f','#b36fe8','#6fe8c0'][Math.floor(Math.random()*5)], infect: 0 });
+}
+function addZombie(x, y) {
+  const p = x === undefined ? edgePoint() : { x, y };
+  zombies.push({ x: p.x, y: p.y, r: 14, hp: 2 + Math.floor(wave / 3), speed: rand(45, 65) + wave * 4, t: rand(0, 6), hit: 0 });
+}
+function addVirus() {
+  const p = edgePoint();
+  const a = Math.atan2(H/2 - p.y + rand(-150,150), W/2 - p.x + rand(-200,200));
+  const sp = rand(50, 80) + wave * 5;
+  viruses.push({ x: p.x, y: p.y, r: 10, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, rot: 0, life: 14 });
+}
+
+function startWave() {
+  const civ = 4 + wave;
+  for (let i = 0; i < civ; i++) addCivilian();
+  for (let i = 0; i < 2 + wave; i++) addZombie();
+  waveTimer = 2.2;
+}
+
+function burst(x, y, color, n = 12, sp = 160) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = rand(sp * .3, sp);
+    particles.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: rand(.3, .7), max: .7, color, r: rand(2, 4) });
+  }
+}
+function floatText(x, y, text, color) { floaters.push({ x, y, text, color, life: 1 }); }
+
+function fire() {
+  if (batman.cd > 0) return;
+  batman.cd = .28;
+  let a = batman.dir;
+  if (!isTouch && mouse.active) a = Math.atan2(mouse.y - batman.y, mouse.x - batman.x);
+  else {
+    // auto-aim at nearest threat on touch / keyboard
+    let best = null, bd = 380;
+    for (const z of zombies) { const d = dist(z, batman); if (d < bd) { bd = d; best = z; } }
+    for (const v of viruses) { const d = dist(v, batman); if (d < bd) { bd = d; best = v; } }
+    if (best) a = Math.atan2(best.y - batman.y, best.x - batman.x);
+  }
+  batman.dir = a;
+  rangs.push({ x: batman.x, y: batman.y, vx: Math.cos(a)*520, vy: Math.sin(a)*520, rot: 0, life: .75, back: false, hits: new Set() });
+  beep(880, .07, 'square', .03, -500);
+}
+
+// ---------- update ----------
+function update(dt) {
+  batman.t += dt;
+  if (waveTimer > 0) waveTimer -= dt;
+
+  // movement
+  let mx = 0, my = 0;
+  if (keys.KeyA || keys.ArrowLeft) mx -= 1;
+  if (keys.KeyD || keys.ArrowRight) mx += 1;
+  if (keys.KeyW || keys.ArrowUp) my -= 1;
+  if (keys.KeyS || keys.ArrowDown) my += 1;
+  mx += joy.x; my += joy.y;
+  const m = Math.hypot(mx, my);
+  if (m > 0.1) {
+    const k = Math.min(1, m) / m;
+    batman.x += mx * k * batman.speed * dt; batman.y += my * k * batman.speed * dt;
+    if (!mouse.active || isTouch) batman.dir = Math.atan2(my, mx);
+    batman.moving = true;
+  } else batman.moving = false;
+  batman.x = clamp(batman.x, 20, W - 20); batman.y = clamp(batman.y, 20, H - 20);
+  if (batman.cd > 0) batman.cd -= dt;
+  if (batman.inv > 0) batman.inv -= dt;
+  if (wantFire || fireHeld || keys.Space) fire();
+  wantFire = false;
+
+  // spawning
+  spawnTimer -= dt;
+  if (spawnTimer <= 0) { addZombie(); spawnTimer = Math.max(1.2, 4.5 - wave * .35); }
+  virusTimer -= dt;
+  if (virusTimer <= 0) { addVirus(); virusTimer = Math.max(.8, 3.2 - wave * .25); }
+  if (Math.random() < dt * .06 && pickups.length < 2)
+    pickups.push({ x: rand(60, W-60), y: rand(60, H-60), r: 12, t: 0, life: 12 });
+
+  // civilians: wander, flee from zombies
+  for (const c of civilians) {
+    c.t += dt;
+    let fx = Math.cos(c.t * .7 + c.x) * 20, fy = Math.sin(c.t * .9 + c.y) * 20;
+    for (const z of zombies) {
+      const d = dist(c, z);
+      if (d < 150) { fx += (c.x - z.x) / d * 90; fy += (c.y - z.y) / d * 90; }
+    }
+    c.x = clamp(c.x + fx * dt, 15, W - 15); c.y = clamp(c.y + fy * dt, 15, H - 15);
+    if (c.infect > 0) {
+      c.infect += dt;
+      if (c.infect > 4) { c.dead = true; addZombie(c.x, c.y); lost++; burst(c.x, c.y, '#7dff4d', 16); floatText(c.x, c.y - 20, 'ЗАРАЖЁН!', '#7dff4d'); beep(160, .3, 'sawtooth', .05, -100); }
+    }
+    // rescue
+    if (!c.dead && dist(c, batman) < c.r + batman.r + 4) {
+      c.dead = true; saved++;
+      const pts = c.infect > 0 ? 150 : 100;
+      score += pts;
+      burst(c.x, c.y, '#ffd21f', 18, 200);
+      floatText(c.x, c.y - 20, (c.infect > 0 ? 'СПАСЁН И ВЫЛЕЧЕН! +' : 'СПАСЁН! +') + pts, '#ffd21f');
+      beep(660, .08, 'triangle', .06); setTimeout(() => beep(990, .12, 'triangle', .06), 70);
+    }
+  }
+
+  // zombies: chase nearest civilian or batman
+  for (const z of zombies) {
+    z.t += dt; if (z.hit > 0) z.hit -= dt;
+    let target = batman, bd = dist(z, batman) * .8;
+    for (const c of civilians) { if (c.dead || c.infect > 0) continue; const d = dist(z, c); if (d < bd) { bd = d; target = c; } }
+    const d = dist(z, target) || 1;
+    z.x += (target.x - z.x) / d * z.speed * dt; z.y += (target.y - z.y) / d * z.speed * dt;
+    z.face = Math.atan2(target.y - z.y, target.x - z.x);
+    if (target !== batman && d < z.r + target.r) { target.infect = target.infect || .001; }
+    if (dist(z, batman) < z.r + batman.r) hurt(14, z);
+  }
+
+  // viruses
+  for (const v of viruses) {
+    v.x += v.vx * dt; v.y += v.vy * dt; v.rot += dt * 2; v.life -= dt;
+    if (v.x < -60 || v.x > W + 60 || v.y < -60 || v.y > H + 60 || v.life <= 0) v.dead = true;
+    for (const c of civilians) if (!c.dead && !c.infect && dist(v, c) < v.r + c.r) { c.infect = .001; v.dead = true; burst(v.x, v.y, '#7dff4d', 8); }
+    if (!v.dead && dist(v, batman) < v.r + batman.r) { v.dead = true; hurt(10, v); burst(v.x, v.y, '#7dff4d', 10); }
+  }
+
+  // batarangs (boomerang)
+  for (const b of rangs) {
+    b.rot += dt * 22; b.life -= dt;
+    if (b.life <= 0 && !b.back) b.back = true;
+    if (b.back) {
+      const d = dist(b, batman) || 1;
+      b.vx += ((batman.x - b.x) / d * 700 - b.vx) * dt * 6;
+      b.vy += ((batman.y - b.y) / d * 700 - b.vy) * dt * 6;
+      if (d < 20) b.dead = true;
+    }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    for (const z of zombies) {
+      if (z.dead || b.hits.has(z) || dist(b, z) > z.r + 10) continue;
+      b.hits.add(z); z.hp--; z.hit = .12;
+      z.x += b.vx * .03; z.y += b.vy * .03;
+      burst(z.x, z.y, '#8fbf6a', 6);
+      beep(220, .06, 'square', .04);
+      if (z.hp <= 0) { z.dead = true; score += 50; shake = .15; burst(z.x, z.y, '#5f8f3a', 20, 220); floatText(z.x, z.y - 20, '+50', '#cfe8b0'); beep(120, .2, 'sawtooth', .05, -60); }
+    }
+    for (const v of viruses) {
+      if (v.dead || dist(b, v) > v.r + 10) continue;
+      v.dead = true; score += 20; burst(v.x, v.y, '#7dff4d', 12); floatText(v.x, v.y - 14, '+20', '#7dff4d'); beep(1200, .05, 'sine', .04, -800);
+    }
+  }
+
+  // pickups (antidote)
+  for (const p of pickups) {
+    p.t += dt; p.life -= dt; if (p.life <= 0) p.dead = true;
+    if (dist(p, batman) < p.r + batman.r) {
+      p.dead = true; batman.hp = Math.min(100, batman.hp + 35);
+      let cured = 0;
+      for (const c of civilians) if (c.infect > 0 && !c.dead && dist(c, batman) < 260) { c.infect = 0; cured++; }
+      floatText(p.x, p.y - 20, 'АНТИДОТ!' + (cured ? ' Вылечено: ' + cured : ''), '#4dff88');
+      burst(p.x, p.y, '#4dff88', 22, 220); beep(520, .1, 'sine', .06, 400);
+    }
+  }
+
+  for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .92; p.vy *= .92; p.life -= dt; }
+  for (const f of floaters) { f.y -= 30 * dt; f.life -= dt * .8; }
+
+  civilians = civilians.filter(o => !o.dead);
+  zombies = zombies.filter(o => !o.dead);
+  viruses = viruses.filter(o => !o.dead);
+  rangs = rangs.filter(o => !o.dead);
+  pickups = pickups.filter(o => !o.dead);
+  particles = particles.filter(o => o.life > 0);
+  floaters = floaters.filter(o => o.life > 0);
+  if (shake > 0) shake -= dt;
+
+  // next wave when all civilians are handled
+  if (civilians.length === 0) { wave++; score += 200; floatText(W/2, H/2 - 60, 'ВОЛНА ' + wave, '#ffd21f'); startWave(); }
+
+  if (batman.hp <= 0) gameOver();
+}
+
+function hurt(n, src) {
+  if (batman.inv > 0) return;
+  batman.hp -= n; batman.inv = .9; shake = .25;
+  const d = dist(batman, src) || 1;
+  batman.x += (batman.x - src.x) / d * 30; batman.y += (batman.y - src.y) / d * 30;
+  burst(batman.x, batman.y, '#ff4d4d', 10);
+  beep(90, .25, 'sawtooth', .07, -40);
+}
+
+// ---------- draw ----------
+function drawCity() {
+  ctx.fillStyle = '#151824'; ctx.fillRect(0, 0, W, H);
+  // streets grid
+  ctx.strokeStyle = '#1d2130'; ctx.lineWidth = 34;
+  for (let x = 120; x < W; x += 240) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 100; y < H; y += 200) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = '#3a3f50'; ctx.lineWidth = 2; ctx.setLineDash([14, 14]);
+  for (let x = 120; x < W; x += 240) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 100; y < H; y += 200) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.setLineDash([]);
+  // rooftops
+  for (const b of buildings) {
+    ctx.fillStyle = '#0c0e16'; ctx.fillRect(b.x - b.w/2 + 5, b.y - b.h/2 + 5, b.w, b.h);
+    ctx.fillStyle = '#20243a'; ctx.fillRect(b.x - b.w/2, b.y - b.h/2, b.w, b.h);
+    ctx.strokeStyle = '#2c3150'; ctx.lineWidth = 2; ctx.strokeRect(b.x - b.w/2 + 4, b.y - b.h/2 + 4, b.w - 8, b.h - 8);
+    b.lights.forEach((on, i) => { if (on) { ctx.fillStyle = '#ffd21f33'; ctx.fillRect(b.x - b.w/2 + 8 + (i%3)*(b.w/3 - 4), b.y - b.h/2 + 8 + Math.floor(i/3)*(b.h/2 - 8), 8, 8); } });
+  }
+  // bat-signal glow
+  const g = ctx.createRadialGradient(W*.78, H*.2, 10, W*.78, H*.2, 160);
+  g.addColorStop(0, 'rgba(255,230,120,.16)'); g.addColorStop(1, 'rgba(255,230,120,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W*.78, H*.2); ctx.globalAlpha = .12; drawBatLogo(60, '#000'); ctx.restore();
+}
+
+function drawBatLogo(s, color) {
+  ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(0, -s*.18);
+  ctx.lineTo(s*.08, -s*.32); ctx.lineTo(s*.12, -s*.14);
+  ctx.quadraticCurveTo(s*.5, -s*.42, s*.95, -s*.12);
+  ctx.quadraticCurveTo(s*.62, -s*.05, s*.6, s*.2);
+  ctx.quadraticCurveTo(s*.4, s*.08, s*.22, s*.2);
+  ctx.quadraticCurveTo(s*.1, s*.3, 0, s*.42);
+  ctx.quadraticCurveTo(-s*.1, s*.3, -s*.22, s*.2);
+  ctx.quadraticCurveTo(-s*.4, s*.08, -s*.6, s*.2);
+  ctx.quadraticCurveTo(-s*.62, -s*.05, -s*.95, -s*.12);
+  ctx.quadraticCurveTo(-s*.5, -s*.42, -s*.12, -s*.14);
+  ctx.lineTo(-s*.08, -s*.32);
+  ctx.closePath(); ctx.fill();
+}
+
+function drawBatman() {
+  const b = batman;
+  if (b.inv > 0 && Math.floor(b.inv * 20) % 2) return;
+  ctx.save(); ctx.translate(b.x, b.y);
+  // shadow
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(3, 6, 22, 14, 0, 0, Math.PI*2); ctx.fill();
+  ctx.rotate(b.dir + Math.PI/2);
+  // cape (flaps when moving)
+  const flap = b.moving ? Math.sin(b.t * 18) * 4 : 0;
+  ctx.fillStyle = '#1a1a22';
+  ctx.beginPath();
+  ctx.moveTo(-14, -2);
+  ctx.quadraticCurveTo(-26 - flap, 18, -18, 30 + flap);
+  ctx.lineTo(-8, 24); ctx.lineTo(0, 32 + flap); ctx.lineTo(8, 24);
+  ctx.lineTo(18, 30 + flap);
+  ctx.quadraticCurveTo(26 + flap, 18, 14, -2);
+  ctx.closePath(); ctx.fill();
+  // body
+  ctx.fillStyle = '#4a4f5e'; ctx.beginPath(); ctx.ellipse(0, 4, 13, 11, 0, 0, Math.PI*2); ctx.fill();
+  ctx.save(); ctx.translate(0, 5); drawBatLogo(10, '#ffd21f'); ctx.restore();
+  // head + ears
+  ctx.fillStyle = '#16161c';
+  ctx.beginPath(); ctx.arc(0, -8, 9, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-8, -12); ctx.lineTo(-6, -22); ctx.lineTo(-3, -14); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(8, -12); ctx.lineTo(6, -22); ctx.lineTo(3, -14); ctx.fill();
+  // eyes
+  ctx.fillStyle = '#fff'; ctx.fillRect(-5, -12, 3, 2); ctx.fillRect(2, -12, 3, 2);
+  ctx.restore();
+}
+
+function drawCivilian(c) {
+  ctx.save(); ctx.translate(c.x, c.y);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(2, 5, 13, 8, 0, 0, Math.PI*2); ctx.fill();
+  const bob = Math.sin(c.t * 10) * 1.5;
+  ctx.fillStyle = c.infect > 0 ? mix(c.color, '#7dff4d', Math.min(1, c.infect / 4)) : c.color;
+  ctx.beginPath(); ctx.arc(0, 2 + bob, 10, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = c.infect > 0 ? '#b8e6a0' : '#f3c9a0';
+  ctx.beginPath(); ctx.arc(0, -8 + bob, 7, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#222'; ctx.fillRect(-3, -9 + bob, 2, 2); ctx.fillRect(1, -9 + bob, 2, 2);
+  // help bubble
+  if (c.infect > 0) {
+    const p = c.infect / 4;
+    ctx.fillStyle = '#000a'; ctx.fillRect(-14, -26, 28, 5);
+    ctx.fillStyle = '#7dff4d'; ctx.fillRect(-14, -26, 28 * p, 5);
+  } else if (Math.sin(c.t * 3) > .6) {
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ПОМОГИТЕ!', 0, -22);
+  }
+  ctx.restore();
+}
+
+function drawZombie(z) {
+  ctx.save(); ctx.translate(z.x, z.y);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(2, 6, 16, 9, 0, 0, Math.PI*2); ctx.fill();
+  const wob = Math.sin(z.t * 6) * .15;
+  ctx.rotate((z.face || 0) + Math.PI/2 + wob);
+  // arms reaching forward
+  ctx.strokeStyle = z.hit > 0 ? '#fff' : '#6d9a4a'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-9, -2); ctx.lineTo(-8, -20); ctx.moveTo(9, -2); ctx.lineTo(8, -20); ctx.stroke();
+  ctx.fillStyle = z.hit > 0 ? '#fff' : '#4e6b3a'; ctx.beginPath(); ctx.ellipse(0, 4, 13, 11, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = z.hit > 0 ? '#fff' : '#86b35e'; ctx.beginPath(); ctx.arc(0, -6, 9, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#ff3030'; ctx.beginPath(); ctx.arc(-3.5, -8, 2, 0, Math.PI*2); ctx.arc(3.5, -8, 2, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawVirus(v) {
+  ctx.save(); ctx.translate(v.x, v.y); ctx.rotate(v.rot);
+  ctx.shadowColor = '#7dff4d'; ctx.shadowBlur = 14;
+  ctx.strokeStyle = '#5fd13a'; ctx.lineWidth = 2.5;
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a)*v.r, Math.sin(a)*v.r); ctx.lineTo(Math.cos(a)*(v.r+6), Math.sin(a)*(v.r+6)); ctx.stroke();
+    ctx.fillStyle = '#b6ff8c'; ctx.beginPath(); ctx.arc(Math.cos(a)*(v.r+7), Math.sin(a)*(v.r+7), 2.5, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle = '#3fae25'; ctx.beginPath(); ctx.arc(0, 0, v.r, 0, Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#9ff27a'; ctx.beginPath(); ctx.arc(-3, -3, 3, 0, Math.PI*2); ctx.arc(4, 2, 2, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawRang(b) {
+  ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+  ctx.shadowColor = '#ffd21f'; ctx.shadowBlur = 8;
+  drawBatLogo(18, '#2b2b33');
+  ctx.strokeStyle = '#ffd21f'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.restore();
+}
+
+function drawPickup(p) {
+  if (p.life < 3 && Math.floor(p.life * 8) % 2) return;
+  ctx.save(); ctx.translate(p.x, p.y + Math.sin(p.t * 4) * 3);
+  ctx.shadowColor = '#4dff88'; ctx.shadowBlur = 16;
+  ctx.fillStyle = '#e8fff0'; ctx.fillRect(-6, -12, 12, 24);
+  ctx.fillStyle = '#4dff88'; ctx.fillRect(-6, -2, 12, 14);
+  ctx.fillStyle = '#888'; ctx.fillRect(-4, -16, 8, 5);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.fillRect(-1, 1, 2, 8); ctx.fillRect(-4, 4, 8, 2);
+  ctx.restore();
+}
+
+function mix(a, b, t) {
+  const pa = [1,3,5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1,3,5].map(i => parseInt(b.substr(i, 2), 16));
+  return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(',') + ')';
+}
+
+function drawHUD() {
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(10, 10, 250, 70);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('ЗДОРОВЬЕ', 20, 30);
+  ctx.fillStyle = '#333'; ctx.fillRect(112, 20, 140, 12);
+  ctx.fillStyle = batman.hp > 40 ? '#ffd21f' : '#ff4d4d'; ctx.fillRect(112, 20, 140 * Math.max(0, batman.hp) / 100, 12);
+  ctx.fillStyle = '#fff';
+  ctx.fillText('Очки: ' + score, 20, 52);
+  ctx.fillText('Волна: ' + wave, 150, 52);
+  ctx.fillText('Спасено: ' + saved + '   Потеряно: ' + lost, 20, 72);
+  ctx.textAlign = 'right';
+  ctx.fillText('Рекорд: ' + best, W - 16, 26);
+
+  if (waveTimer > 0) {
+    ctx.globalAlpha = Math.min(1, waveTimer);
+    ctx.textAlign = 'center'; ctx.font = 'bold 44px sans-serif'; ctx.fillStyle = '#ffd21f';
+    ctx.fillText('ВОЛНА ' + wave, W/2, H/2 - 20);
+    ctx.font = '18px sans-serif'; ctx.fillStyle = '#fff';
+    ctx.fillText('Спаси всех горожан!', W/2, H/2 + 14);
+    ctx.globalAlpha = 1;
+  }
+}
+
+function draw() {
+  ctx.save();
+  if (shake > 0) ctx.translate(rand(-5, 5), rand(-5, 5));
+  drawCity();
+  pickups.forEach(drawPickup);
+  civilians.forEach(drawCivilian);
+  zombies.forEach(drawZombie);
+  drawBatman();
+  viruses.forEach(drawVirus);
+  rangs.forEach(drawRang);
+  for (const p of particles) { ctx.globalAlpha = Math.max(0, p.life / p.max); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'center'; ctx.font = 'bold 14px sans-serif';
+  for (const f of floaters) { ctx.globalAlpha = Math.max(0, f.life); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }
+  ctx.globalAlpha = 1;
+  // vignette
+  const v = ctx.createRadialGradient(W/2, H/2, H*.35, W/2, H/2, H*.85);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  drawHUD();
+}
+
+// ---------- loop ----------
+let last = 0;
+function loop(t) {
+  const dt = Math.min(.033, (t - last) / 1000); last = t;
+  if (state === 'play') update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function gameOver() {
+  state = 'over';
+  if (score > best) { best = score; try { localStorage.setItem('bat_best', best); } catch (e) {} }
+  overlay.querySelector('h1').textContent = 'ГОТЭМ ПАЛ...';
+  const ps = overlay.querySelectorAll('p');
+  ps[0].innerHTML = `Очки: <b style="color:#ffd21f">${score}</b> &nbsp; Волна: <b>${wave}</b>`;
+  ps[1].innerHTML = `Спасено горожан: <b>${saved}</b> &nbsp; Потеряно: <b>${lost}</b>`;
+  ps[2].innerHTML = `Рекорд: <b>${best}</b>`;
+  startBtn.textContent = 'ЕЩЁ РАЗ';
+  overlay.classList.remove('hidden');
+  document.getElementById('touch').classList.add('hidden');
+}
+
+startBtn.addEventListener('click', () => {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  reset(); state = 'play';
+  overlay.classList.add('hidden');
+  if (isTouch) document.getElementById('touch').classList.remove('hidden');
+});
+
+reset(); state = 'menu';
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
