@@ -2098,7 +2098,7 @@ function mainMenu() {
     <div class="mbtns">
       ${hasSave ? mbtn('continue', '▶', 'Продолжить', `Уровень ${sv.lvl + 1} · ★ ${sv.score}`, true) : ''}
       ${mbtn('new', hasSave ? '✚' : '▶', 'Новая игра', 'Начать с первого района', !hasSave)}
-      <a class="mbtn" href="https://claude.ai/artifact/SqSvS4M7h5it2befLQGiAZ" target="_blank" rel="noopener"><span class="ic">🃏</span><span>Онлайн: Агент Джокера<small>Найди предателя вместе с друзьями</small></span></a>
+      <a class="mbtn" href="https://claude.ai/artifact/SqSvS4M7h5it2befLQGiAZ" target="_blank" rel="noopener"><span class="ic">🃏</span><span>Онлайн: Агент Джокера<small>Заражение, улики и боты</small></span></a>
       ${mbtn('levels', '🗺', 'Выбор уровня', `Открыто: ${Math.min(P.maxLvl + 1, LEVELS.length)} из ${LEVELS.length}`)}
       ${mbtn('heroes', '🦇', 'Персонажи', 'Герои, злодеи и зомби')}
       ${mbtn('suits', '🎽', 'Костюмы', `Открыто: ${unlockedCount()} из ${COSTUMES.length}`)}
