@@ -76,15 +76,18 @@ function vote(target) {
 }
 function startEject(g) {
   const r = g.rs || {};
-  let text, sub;
-  if (r.who < 0) { text = 'Никого не арестовали.'; sub = r.sk ? 'Большинство пропустило голос.' : 'Голоса разделились.'; }
-  else {
-    const n = nameI(r.who);
-    if (r.jest) { text = `${n} был Шутником!`; sub = 'Его арестовали, а значит, он победил. Розыгрыш удался.'; }
-    else if (r.tr) { text = `${n} был агентом Джокера.`; sub = r.cv ? 'Его обратили: он был заражён и не успел к антидоту.' : `Агентов Джокера на свободе: ${r.left}`; }
-    else { text = `${n} не был агентом Джокера.`; sub = r.inf ? 'Но он был заражён. Арест его спас.' : `В Аркхэме под замком. Агентов Джокера на свободе: ${r.left}`; }
+  const A = { t: 0, who: r.who, ci: r.who >= 0 ? colorI(r.who) : 0, name: r.who >= 0 ? nameI(r.who) : '', jest: !!r.jest, clank: false };
+  if (r.who < 0) {
+    Object.assign(A, { verdict: 'Никого не арестовали', vcol: '#cfd4e8', sub: r.sk ? 'Большинство пропустило голос.' : 'Голоса разделились.', stamp: '' });
+  } else if (r.jest) {
+    Object.assign(A, { verdict: 'был Шутником!', vcol: '#ffb02a', sub: 'Его арестовали, а значит, он победил. Розыгрыш удался.', stamp: 'ШУТНИК', scol: '#ffb02a' });
+  } else if (r.tr) {
+    Object.assign(A, { verdict: 'был агентом Джокера', vcol: '#c98cff', sub: (r.cv ? 'Его обратили: не успел к антидоту. ' : '') + `Агентов Джокера на свободе: ${r.left}`, stamp: 'ВИНОВЕН', scol: '#ff4d5e' });
+  } else {
+    Object.assign(A, { verdict: 'не был агентом Джокера', vcol: '#5aa8ff', sub: r.inf ? 'Но он был заражён — арест его спас.' : `Агентов Джокера на свободе: ${r.left}`, stamp: 'НЕВИНОВЕН', scol: '#5aa8ff' });
   }
-  ejectAnim = { t: 0, who: r.who, ci: r.who >= 0 ? colorI(r.who) : 0, text, sub, jest: !!r.jest };
+  ejectAnim = A;
+  $('splash').hidden = true; clearTimeout(splashT);
   renderMeeting();
   setTimeout(() => { if (G && G.ph === 'eject') { $('meet').hidden = true; sfx.eject(); } }, 2200);
 }
