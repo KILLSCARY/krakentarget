@@ -1,0 +1,297 @@
+<title>Агент Джокера</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-screen game canvas; HTML panels float above it. Deliberately one dark "Batcave at night" look. */
+:root {
+  --bg: #07080f; --panel: #121626; --panel2: #1a2036; --line: #2c3454; --fg: #eef0f8; --mute: #9aa3c0;
+  --gold: #ffd21f; --joker: #b46cff; --green: #5dff8a; --red: #ff4d5e; --crew: #5aa8ff;
+  --f-display: "Russo One", system-ui, sans-serif; --f-body: "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+#c { display: block; }
+button { font: inherit; color: inherit; }
+input { font: inherit; }
+.scr { position: fixed; inset: 0; overflow: auto; display: flex; flex-direction: column; align-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box; z-index: 20; }
+.scr > :first-child { margin-top: auto; } .scr > :last-child { margin-bottom: auto; }
+.dim { background: radial-gradient(ellipse at 50% 20%, rgba(40,30,70,.72), rgba(4,5,10,.94) 70%); }
+h1 { font-family: var(--f-display); font-weight: 400; color: var(--gold); margin: 0; font-size: clamp(34px, 8vw, 68px); letter-spacing: 2px; line-height: 1; text-align: center; text-wrap: balance;
+  text-shadow: 0 0 28px rgba(255,210,31,.45), 0 4px 0 #5a4500; }
+h1 .jk, .jk { color: var(--joker); text-shadow: 0 0 28px rgba(180,108,255,.55), 0 4px 0 #3a1a5a; }
+h2 { font-family: var(--f-display); font-weight: 400; margin: 0 0 8px; font-size: 21px; letter-spacing: .5px; }
+.sub { color: var(--mute); text-align: center; max-width: 600px; line-height: 1.5; margin: 10px 0 0; text-wrap: balance; }
+.card { background: linear-gradient(var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-sizing: border-box; min-width: 0; }
+.modes { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; width: min(900px, 100%); margin-top: 16px; align-items: start; }
+@media (max-width: 760px) { .modes { grid-template-columns: 1fr; } }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--mute); }
+.inp { background: #0b0e1a; border: 1px solid var(--line); color: var(--fg); border-radius: 10px; padding: 10px 12px; min-width: 0; flex: 1; outline: none; }
+.inp:focus-visible { border-color: var(--gold); }
+.btn { font-family: var(--f-display); font-size: 17px; padding: 11px 20px; border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(#ffe25a, #f0b800); color: #1a1200; box-shadow: 0 4px 0 #8a6a00; transition: transform .08s; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a6a00; }
+.btn:disabled { opacity: .4; cursor: default; transform: none; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); box-shadow: none; }
+.btn.purple { background: linear-gradient(#cf98ff, #9a4ce8); color: #1a0830; box-shadow: 0 4px 0 #4a1a7a; }
+.btn:focus-visible, .sw:focus-visible, .vote:focus-visible, .seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.who { width: min(900px, 100%); margin-top: 18px; display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+@media (max-width: 640px) { .who { grid-template-columns: 1fr; } }
+.swatches { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.sw { aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.sw.on { border-color: var(--gold); box-shadow: 0 0 12px rgba(255,210,31,.6); }
+.games { display: flex; flex-direction: column; gap: 8px; }
+.game { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #0d1120; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.game b { font-family: var(--f-display); font-weight: 400; color: var(--gold); letter-spacing: 1px; }
+.game span { color: var(--mute); font-size: 13px; }
+.empty { color: var(--mute); font-size: 14px; padding: 4px 0; line-height: 1.4; }
+.net { font-size: 12px; color: var(--mute); display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); flex: none; }
+.dot.off { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; width: min(900px, 100%); margin-top: 12px; }
+.rule { background: #0d1120; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; color: #cfd4e8; }
+.rule b { color: var(--fg); }
+.seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.seg button { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+.seg button.on { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
+/* ---- in-game HUD ---- */
+.hud { position: fixed; z-index: 10; pointer-events: none; }
+#hudTL { left: max(10px, env(safe-area-inset-left, 0px)); top: max(10px, env(safe-area-inset-top, 0px)); width: min(290px, 46vw); display: flex; flex-direction: column; gap: 8px; }
+#hudTR { right: max(10px, env(safe-area-inset-right, 0px)); top: max(10px, env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.panel { background: rgba(10,12,24,.84); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.bar { height: 10px; border-radius: 6px; background: #1c2238; overflow: hidden; margin: 6px 0 8px; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2fb86a, var(--green)); transition: width .4s; }
+.tasks { list-style: none; margin: 0; padding: 0; font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+.tasks li { color: #e8eaf4; } .tasks li.done { color: var(--green); text-decoration: line-through; opacity: .7; }
+.tasks li.fake { color: var(--mute); }
+.dossier { font-size: 13px; display: flex; flex-direction: column; gap: 5px; }
+.dossier .h { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dossier .h > span:first-child { color: var(--gold); font-weight: 700; }
+.pn { display: inline-flex; align-items: center; gap: 4px; background: #1a2036; border-radius: 10px; padding: 1px 7px 1px 3px; }
+.pn i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.pn.arr { opacity: .45; text-decoration: line-through; }
+#infBanner { position: fixed; z-index: 12; left: 50%; transform: translateX(-50%); top: max(10px, env(safe-area-inset-top, 0px)); background: rgba(10,30,14,.92); border: 2px solid var(--green); color: var(--green);
+  border-radius: 12px; padding: 8px 16px; font-weight: 700; text-align: center; pointer-events: none; box-shadow: 0 0 24px rgba(93,255,138,.35); max-width: min(440px, 80vw); }
+#infBanner b { font-family: var(--f-display); font-weight: 400; font-size: 22px; display: block; }
+.role { font-family: var(--f-display); font-size: 14px; padding: 6px 12px; border-radius: 20px; letter-spacing: .5px; }
+.role.crew { background: rgba(90,168,255,.18); color: var(--crew); border: 1px solid rgba(90,168,255,.5); }
+.role.tr { background: rgba(180,108,255,.2); color: var(--joker); border: 1px solid rgba(180,108,255,.6); }
+.role.ghost { background: rgba(255,255,255,.08); color: #cfd4e8; border: 1px solid #555; }
+.code { font-size: 12px; color: var(--mute); }
+#actions { position: fixed; z-index: 11; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; align-items: flex-end; }
+.act { width: 84px; height: 84px; border-radius: 18px; border: 2px solid var(--line); background: rgba(14,17,32,.88); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; position: relative; text-align: center; line-height: 1.1; padding: 4px; box-sizing: border-box; }
+.act .ic { font-size: 26px; line-height: 1; }
+.act .key { position: absolute; top: 4px; left: 7px; font-size: 10px; color: var(--mute); }
+.act .cd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 26px; background: rgba(0,0,0,.6); border-radius: 16px; }
+.act:disabled { opacity: .35; cursor: default; }
+.act.on { border-color: var(--gold); box-shadow: 0 0 16px rgba(255,210,31,.35); }
+.act.kill.on { border-color: var(--joker); box-shadow: 0 0 16px rgba(180,108,255,.5); }
+#stick { position: fixed; z-index: 11; left: max(18px, env(safe-area-inset-left, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,.06); border: 2px solid rgba(255,255,255,.18); }
+#knob { position: absolute; left: 40px; top: 40px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,210,31,.5); }
+#toasts { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); top: 84px; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; width: min(520px, 92vw); }
+.toast { background: rgba(10,12,24,.93); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-weight: 600; animation: tin .25s ease; text-align: center; }
+@keyframes tin { from { transform: translateY(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+#lobbyPanel { position: fixed; z-index: 12; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: min(580px, calc(100vw - 32px)); box-sizing: border-box; }
+.plist { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.pchip { display: flex; align-items: center; gap: 6px; background: #0d1120; border: 1px solid var(--line); border-radius: 20px; padding: 4px 10px 4px 4px; font-size: 13px; }
+.pchip i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+/* ---- task modal ---- */
+.modal { position: fixed; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; background: rgba(3,4,10,.7); padding: 16px; box-sizing: border-box; }
+.mbox { width: min(440px, 100%); background: linear-gradient(#1b2138, #10142a); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-sizing: border-box; position: relative; }
+.mbox h2 { color: var(--gold); padding-right: 36px; }
+.x { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 16px; }
+.hold { width: 100%; height: 120px; border-radius: 16px; border: 2px solid var(--gold); background: radial-gradient(#3a3210, #1a1606); cursor: pointer; font-family: var(--f-display); font-size: 20px; color: var(--gold); }
+.hold.green { border-color: var(--green); color: var(--green); background: radial-gradient(#10381a, #06160a); }
+.prog { height: 14px; border-radius: 8px; background: #0b0e1a; overflow: hidden; margin-top: 12px; border: 1px solid var(--line); }
+.prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #fff3a0); }
+.screen { background: #04140a; border: 2px solid #1d4a2a; border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; color: var(--green); text-align: center; font-size: 28px; letter-spacing: 8px; }
+.screen small { display: block; font-size: 12px; letter-spacing: 1px; color: #6fb88a; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.pad button { padding: 14px 0; border-radius: 10px; border: 1px solid var(--line); background: #151a30; font-family: var(--f-display); font-size: 20px; cursor: pointer; }
+.pad button:active { background: #232a48; }
+.shake { animation: shake .3s; } @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.wires { position: relative; display: flex; justify-content: space-between; padding: 6px 4px; }
+.wires svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wcol { display: flex; flex-direction: column; gap: 16px; z-index: 1; }
+.wire { width: 54px; height: 34px; border-radius: 8px; border: 2px solid #000; cursor: pointer; }
+.wire.sel { outline: 3px solid #fff; } .wire.ok { opacity: .55; cursor: default; }
+#vcan { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #071510; cursor: crosshair; display: block; }
+/* ---- meeting ---- */
+#meet .card { width: min(840px, 100%); }
+.mhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.timer { font-family: var(--f-display); font-size: 22px; color: var(--gold); font-variant-numeric: tabular-nums; }
+.votes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.vote { display: flex; align-items: center; gap: 8px; background: #0d1120; border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; cursor: pointer; text-align: left; position: relative; min-width: 0; }
+.vote img { width: 44px; height: 44px; flex: none; }
+.vote .nm { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; display: block; }
+.vote .st { font-size: 11px; color: var(--mute); }
+.vote.dead { opacity: .4; cursor: default; }
+.vote.mine { border-color: var(--gold); box-shadow: 0 0 12px rgba(255,210,31,.35); }
+.vote .cnt { position: absolute; right: 8px; top: 6px; font-family: var(--f-display); color: var(--red); }
+.mdos { background: #0d1120; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
+.chat { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.log { height: 150px; overflow-y: auto; background: #0b0e1a; border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; user-select: text; }
+.log p { margin: 0; line-height: 1.35; } .log b { margin-right: 6px; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.quick button { font-size: 12.5px; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--line); background: #141a30; cursor: pointer; }
+.splash { position: fixed; inset: 0; z-index: 28; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; pointer-events: none; animation: tin .4s ease; background: radial-gradient(ellipse, rgba(5,6,12,.65), rgba(5,6,12,0) 70%); }
+.splash h1 { font-size: clamp(30px, 7vw, 58px); }
+.splash p { color: #dfe3f4; font-size: 17px; max-width: 540px; margin: 10px 0 0; line-height: 1.45; }
+.hud .panel { pointer-events: auto; }
+.ptog { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.ptog .cnt { margin-left: auto; font-family: var(--f-display); font-size: 13px; color: var(--gold); }
+.ptog .chev { color: var(--mute); transition: transform .2s; }
+.panel.coll .chev { transform: rotate(-90deg); }
+.panel.coll .tasks li:not(.urgent), .panel.coll .dossier { display: none; }
+.panel.coll .bar { margin-bottom: 2px; }
+.panel.coll .tasks:has(li.urgent) { margin-top: 4px; }
+body.small #hudTL { width: min(220px, 54vw); gap: 6px; }
+body.small .panel { padding: 7px 10px; border-radius: 10px; }
+body.small .tasks, body.small .dossier { font-size: 12px; }
+body.small .role { font-size: 12px; padding: 4px 9px; }
+body.small #meet .card { padding: 12px; }
+body.small #meet h2 { font-size: 17px; }
+body.small .votes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+body.small .vote { padding: 4px 6px; gap: 5px; border-radius: 10px; }
+body.small .vote img { width: 34px; height: 34px; }
+body.small .vote .nm { font-size: 13px; }
+body.small .log { height: 120px; font-size: 13px; }
+body.small .quick button { font-size: 12px; padding: 4px 9px; }
+body.small #meetInfo { font-size: 13px; }
+body.small .splash h1 { font-size: 30px; }
+body.small .splash p { font-size: 15px; }
+body.small #lobbyPanel { bottom: auto; top: max(10px, env(safe-area-inset-top, 0px)); }
+body.small #infBanner { top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 140px); padding: 6px 12px; font-size: 13px; max-width: min(300px, 70vw); }
+body.small #infBanner b { font-size: 18px; }
+body.small .act { width: 74px; height: 74px; }
+body.small #toasts { top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 200px); }
+.setup { gap: 8px; }
+.maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mapc { display: flex; flex-direction: column; gap: 3px; text-align: left; background: #0d1120; border: 1px solid var(--line); border-radius: 12px; padding: 6px; cursor: pointer; min-width: 0; }
+.mapc img { width: 100%; border-radius: 8px; display: block; aspect-ratio: 3 / 2; object-fit: cover; }
+.mapc b { font-family: var(--f-display); font-weight: 400; font-size: 13px; }
+.mapc span { font-size: 11px; color: var(--mute); line-height: 1.3; }
+.mapc.on { border-color: var(--gold); box-shadow: 0 0 14px rgba(255,210,31,.3); }
+.rchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rchip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 20px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 13px; opacity: .55; }
+.rchip.on { opacity: 1; background: rgba(90,168,255,.14); border-color: rgba(90,168,255,.6); }
+.rchip.tr.on { background: rgba(180,108,255,.16); border-color: rgba(180,108,255,.6); }
+.rchip.jest.on { background: rgba(255,176,42,.14); border-color: rgba(255,176,42,.6); }
+.rdesc { font-size: 12.5px; color: #cfd4e8; line-height: 1.4; min-height: 2.8em; }
+img.mini { width: 72px; border-radius: 8px; flex: none; }
+button.role { cursor: pointer; pointer-events: auto; }
+.role.jest { background: rgba(255,176,42,.16); color: #ffb02a; border: 1px solid rgba(255,176,42,.6); }
+.rolecard { position: fixed; z-index: 14; right: max(10px, env(safe-area-inset-right, 0px)); top: calc(max(10px, env(safe-area-inset-top, 0px)) + 44px); width: min(300px, 80vw);
+  background: rgba(12,14,28,.96); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.rolecard p { margin: 6px 0 0; } .rolecard .muted { color: var(--mute); font-size: 12px; }
+.mapbtn { pointer-events: auto; background: rgba(10,12,24,.84); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+.mmwrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#mmCan { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.act.abil.on { border-color: var(--crew); box-shadow: 0 0 16px rgba(90,168,255,.45); }
+.pchip.tr { border-color: rgba(180,108,255,.6); } .pchip.jest { border-color: rgba(255,176,42,.6); }
+body.small .mapc span { display: none; }
+body.small .mapbtn span { display: none; }
+.ejecting #hudTL, .ejecting #hudTR, .ejecting #actions, .ejecting #infBanner, .ejecting #stick { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .toast, .splash, .shake { animation: none; } }
+</style>
+
+<div id="stage"><canvas id="c" aria-label="Игровое поле"></canvas></div>
+
+<!-- Home screen -->
+<div id="home" class="scr dim">
+  <h1>АГЕНТ <span class="jk">ДЖОКЕРА</span></h1>
+  <p class="sub">Детектив-заражение в Бэт-пещере. Агент Джокера тайно заражает команду, и заражённые переходят на его сторону. Собирай улики, вычисли предателя и отправь его в Аркхэм.</p>
+  <div class="who">
+    <div class="card col" style="gap:8px"><label class="label" for="nick">Твоё имя</label>
+      <input id="nick" class="inp" maxlength="14" placeholder="Например, Робин" autocomplete="off"></div>
+    <div class="card col" style="gap:8px"><span class="label">Цвет костюма</span><div id="swatches" class="swatches"></div></div>
+  </div>
+  <div class="modes">
+    <div class="card col">
+      <h2>🤖 Игра с ботами</h2>
+      <div class="row" style="justify-content:space-between"><span class="label">Ботов</span><div class="seg" id="botSeg"><button type="button" data-n="4">4</button><button type="button" data-n="6" class="on">6</button><button type="button" data-n="8">8</button></div></div>
+      <div id="botSetup" class="col setup"></div>
+      <button id="playBots" class="btn">Играть с ботами</button>
+      <div class="empty">Боты выполняют задания, носят улики, прививают, ставят ловушки, спорят на совещаниях и голосуют.</div>
+    </div>
+    <div class="card col">
+      <h2>🌐 Онлайн с друзьями</h2>
+      <div class="empty">Хост выбирает карту и роли в лобби.</div>
+      <button id="create" class="btn purple">Создать игру</button>
+      <div class="row"><input id="codeIn" class="inp" maxlength="4" inputmode="numeric" placeholder="Код игры, 4 цифры" autocomplete="off"><button id="joinCode" class="btn ghost">Войти</button></div>
+      <div class="col" style="gap:6px"><span class="label">Открытые игры</span>
+        <div id="games" class="games"><div class="empty">Пока никто не создал игру.</div></div></div>
+      <div id="net" class="net"><span class="dot off"></span><span>Подключение…</span></div>
+    </div>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>☣ Заражение.</b> Агент Джокера не убивает, а заражает. У заражённого 45 секунд, чтобы принять антидот в медблоке. Не успел — тайно переходит на сторону Джокера.</div>
+    <div class="rule"><b>🃏 Улики.</b> На месте заражения остаётся карта Джокера. Подбери её и отнеси в Бэт-компьютер: анализ покажет трёх подозреваемых, среди которых есть виновный.</div>
+    <div class="rule"><b>🦇 Бэт-сигнал.</b> Кнопка на столе созывает совещание. Обсудите улики и отправьте подозреваемого в Аркхэм. Задания и аресты ведут бэт-агентов к победе.</div>
+    <div class="rule"><b>🎭 Особые роли.</b> 🔎 Детектив сужает улики, 💉 Медик прививает, 🔧 Инженер видит в темноте, 💣 Подрывник ставит ловушки, а 🤡 Шутник хочет, чтобы его арестовали.</div>
+    <div class="rule"><b>🗺 Три карты.</b> Бэт-пещера, Лечебница Аркхэм и Башня Уэйн. Нажми M или кнопку карты в игре, чтобы свериться с планом.</div>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hudTL" class="hud" hidden>
+  <div class="panel" id="taskPanel"><button class="ptog" id="taskTog" type="button" aria-expanded="true"><span class="label">Задания</span><span id="taskCnt" class="cnt"></span><span class="chev">▾</span></button><div class="bar"><i id="taskBar"></i></div><ul id="taskList" class="tasks"></ul></div>
+  <div class="panel" id="dosPanel" hidden><button class="ptog" id="dosTog" type="button" aria-expanded="true"><span class="label">Досье улик</span><span id="dosCnt" class="cnt"></span><span class="chev">▾</span></button><div id="dossier" class="dossier"></div></div>
+</div>
+<div id="hudTR" class="hud" hidden><button id="roleBadge" class="role crew" type="button">Бэт-агент</button><span id="codeBadge" class="code"></span><button id="mapBtn" class="mapbtn" type="button" hidden aria-label="Карта">🗺 <span>Карта</span></button></div>
+<div id="roleCard" class="rolecard" hidden></div>
+<div id="miniMap" class="modal" hidden><div class="mmwrap"><canvas id="mmCan" aria-label="План карты"></canvas><p class="empty">Нажми в любом месте или M, чтобы закрыть</p></div></div>
+<div id="infBanner" hidden></div>
+<div id="actions" hidden>
+  <button class="act kill" id="aKill" type="button" hidden><span class="key">Q</span><span class="ic">☣</span>Заразить</button>
+  <button class="act" id="aSab" type="button" hidden><span class="key">F</span><span class="ic">💡</span>Свет</button>
+  <button class="act abil" id="aAbil" type="button" hidden><span class="key">R</span><span class="ic">✨</span><span id="aAbilT">Способность</span></button>
+  <button class="act" id="aUse" type="button"><span class="key">E</span><span class="ic">✋</span><span id="aUseT">Действие</span></button>
+</div>
+<div id="stick" hidden><div id="knob"></div></div>
+<div id="lobbyPanel" class="panel" hidden>
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Игра <span id="lpCode" style="color:var(--gold)"></span></h2><button id="leave" class="btn ghost" style="font-size:14px;padding:7px 12px">Выйти</button></div>
+  <div id="lpPlayers" class="plist"></div>
+  <div id="lpSetup" class="col setup"></div>
+  <div id="lpHost" class="row" style="justify-content:flex-end;margin-top:10px" hidden><button id="start" class="btn">Начать</button></div>
+  <div id="lpWait" class="empty" hidden>Ждём, когда хост начнёт игру. Пока можно побегать по залу.</div>
+  <div id="lpHint" class="empty"></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="task" class="modal" hidden><div class="mbox"><button class="x" id="taskX" type="button" aria-label="Закрыть">✕</button><h2 id="taskTitle"></h2><div id="taskBody"></div></div></div>
+
+<div id="meet" class="scr dim" hidden>
+  <div class="card">
+    <div class="mhead"><h2 id="meetTitle" style="margin:0"></h2><span class="timer" id="meetTimer"></span></div>
+    <div id="meetInfo" class="empty" style="padding:0 0 6px"></div>
+    <div id="meetDos" class="mdos dossier" hidden></div>
+    <div id="votes" class="votes"></div>
+    <div class="row" style="margin-top:10px;justify-content:space-between"><button id="skip" class="btn ghost" type="button">Пропустить голос</button><span id="voteState" class="empty"></span></div>
+    <div class="chat">
+      <div id="log" class="log"></div>
+      <div class="quick" id="quick"></div>
+      <div class="row"><input id="chatIn" class="inp" maxlength="80" placeholder="Сообщение…" autocomplete="off"><button id="chatSend" class="btn ghost" type="button">Отправить</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="endScr" class="scr dim" hidden>
+  <h1 id="endTitle"></h1>
+  <p id="endSub" class="sub"></p>
+  <div id="endList" class="plist" style="justify-content:center;margin-top:16px;max-width:760px"></div>
+  <div class="row" style="justify-content:center;margin-top:14px"><button id="again" class="btn" hidden>Сыграть ещё</button><button id="endLeave" class="btn ghost">Выйти в меню</button></div>
+</div>
+
+<div id="splash" class="splash" hidden></div>
+
+<script>
+/*__BUNDLE__*/
+</script>

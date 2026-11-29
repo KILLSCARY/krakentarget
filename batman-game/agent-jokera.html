@@ -27,7 +27,8 @@ h1 .jk, .jk { color: var(--joker); text-shadow: 0 0 28px rgba(180,108,255,.55), 
 h2 { font-family: var(--f-display); font-weight: 400; margin: 0 0 8px; font-size: 21px; letter-spacing: .5px; }
 .sub { color: var(--mute); text-align: center; max-width: 600px; line-height: 1.5; margin: 10px 0 0; text-wrap: balance; }
 .card { background: linear-gradient(var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-sizing: border-box; min-width: 0; }
-.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; width: min(820px, 100%); margin-top: 16px; }
+.modes { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; width: min(900px, 100%); margin-top: 16px; align-items: start; }
+@media (max-width: 760px) { .modes { grid-template-columns: 1fr; } }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .col { display: flex; flex-direction: column; gap: 12px; }
 .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--mute); }
@@ -40,7 +41,7 @@ h2 { font-family: var(--f-display); font-weight: 400; margin: 0 0 8px; font-size
 .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); box-shadow: none; }
 .btn.purple { background: linear-gradient(#cf98ff, #9a4ce8); color: #1a0830; box-shadow: 0 4px 0 #4a1a7a; }
 .btn:focus-visible, .sw:focus-visible, .vote:focus-visible, .seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.who { width: min(820px, 100%); margin-top: 18px; display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+.who { width: min(900px, 100%); margin-top: 18px; display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
 @media (max-width: 640px) { .who { grid-template-columns: 1fr; } }
 .swatches { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
 .sw { aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
@@ -53,7 +54,7 @@ h2 { font-family: var(--f-display); font-weight: 400; margin: 0 0 8px; font-size
 .net { font-size: 12px; color: var(--mute); display: flex; align-items: center; gap: 6px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); flex: none; }
 .dot.off { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; width: min(820px, 100%); margin-top: 12px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; width: min(900px, 100%); margin-top: 12px; }
 .rule { background: #0d1120; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; color: #cfd4e8; }
 .rule b { color: var(--fg); }
 .seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
@@ -171,6 +172,32 @@ body.small #infBanner { top: auto; bottom: calc(max(12px, env(safe-area-inset-bo
 body.small #infBanner b { font-size: 18px; }
 body.small .act { width: 74px; height: 74px; }
 body.small #toasts { top: auto; bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + 200px); }
+.setup { gap: 8px; }
+.maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mapc { display: flex; flex-direction: column; gap: 3px; text-align: left; background: #0d1120; border: 1px solid var(--line); border-radius: 12px; padding: 6px; cursor: pointer; min-width: 0; }
+.mapc img { width: 100%; border-radius: 8px; display: block; aspect-ratio: 3 / 2; object-fit: cover; }
+.mapc b { font-family: var(--f-display); font-weight: 400; font-size: 13px; }
+.mapc span { font-size: 11px; color: var(--mute); line-height: 1.3; }
+.mapc.on { border-color: var(--gold); box-shadow: 0 0 14px rgba(255,210,31,.3); }
+.rchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rchip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 20px; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 13px; opacity: .55; }
+.rchip.on { opacity: 1; background: rgba(90,168,255,.14); border-color: rgba(90,168,255,.6); }
+.rchip.tr.on { background: rgba(180,108,255,.16); border-color: rgba(180,108,255,.6); }
+.rchip.jest.on { background: rgba(255,176,42,.14); border-color: rgba(255,176,42,.6); }
+.rdesc { font-size: 12.5px; color: #cfd4e8; line-height: 1.4; min-height: 2.8em; }
+img.mini { width: 72px; border-radius: 8px; flex: none; }
+button.role { cursor: pointer; pointer-events: auto; }
+.role.jest { background: rgba(255,176,42,.16); color: #ffb02a; border: 1px solid rgba(255,176,42,.6); }
+.rolecard { position: fixed; z-index: 14; right: max(10px, env(safe-area-inset-right, 0px)); top: calc(max(10px, env(safe-area-inset-top, 0px)) + 44px); width: min(300px, 80vw);
+  background: rgba(12,14,28,.96); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.rolecard p { margin: 6px 0 0; } .rolecard .muted { color: var(--mute); font-size: 12px; }
+.mapbtn { pointer-events: auto; background: rgba(10,12,24,.84); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+.mmwrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#mmCan { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.act.abil.on { border-color: var(--crew); box-shadow: 0 0 16px rgba(90,168,255,.45); }
+.pchip.tr { border-color: rgba(180,108,255,.6); } .pchip.jest { border-color: rgba(255,176,42,.6); }
+body.small .mapc span { display: none; }
+body.small .mapbtn span { display: none; }
 .ejecting #hudTL, .ejecting #hudTR, .ejecting #actions, .ejecting #infBanner, .ejecting #stick { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .toast, .splash, .shake { animation: none; } }
 </style>
@@ -190,12 +217,13 @@ body.small #toasts { top: auto; bottom: calc(max(12px, env(safe-area-inset-botto
     <div class="card col">
       <h2>🤖 Игра с ботами</h2>
       <div class="row" style="justify-content:space-between"><span class="label">Ботов</span><div class="seg" id="botSeg"><button type="button" data-n="4">4</button><button type="button" data-n="6" class="on">6</button><button type="button" data-n="8">8</button></div></div>
-      <div class="row" style="justify-content:space-between"><span class="label">Агентов Джокера</span><div class="seg" id="botTrSeg"><button type="button" data-tr="1" class="on">1</button><button type="button" data-tr="2">2</button></div></div>
+      <div id="botSetup" class="col setup"></div>
       <button id="playBots" class="btn">Играть с ботами</button>
-      <div class="empty">Боты выполняют задания, собирают улики, спорят на совещаниях и голосуют. Ты можешь оказаться и бэт-агентом, и агентом Джокера.</div>
+      <div class="empty">Боты выполняют задания, носят улики, прививают, ставят ловушки, спорят на совещаниях и голосуют.</div>
     </div>
     <div class="card col">
       <h2>🌐 Онлайн с друзьями</h2>
+      <div class="empty">Хост выбирает карту и роли в лобби.</div>
       <button id="create" class="btn purple">Создать игру</button>
       <div class="row"><input id="codeIn" class="inp" maxlength="4" inputmode="numeric" placeholder="Код игры, 4 цифры" autocomplete="off"><button id="joinCode" class="btn ghost">Войти</button></div>
       <div class="col" style="gap:6px"><span class="label">Открытые игры</span>
@@ -207,7 +235,8 @@ body.small #toasts { top: auto; bottom: calc(max(12px, env(safe-area-inset-botto
     <div class="rule"><b>☣ Заражение.</b> Агент Джокера не убивает, а заражает. У заражённого 45 секунд, чтобы принять антидот в медблоке. Не успел — тайно переходит на сторону Джокера.</div>
     <div class="rule"><b>🃏 Улики.</b> На месте заражения остаётся карта Джокера. Подбери её и отнеси в Бэт-компьютер: анализ покажет трёх подозреваемых, среди которых есть виновный.</div>
     <div class="rule"><b>🦇 Бэт-сигнал.</b> Кнопка на столе созывает совещание. Обсудите улики и отправьте подозреваемого в Аркхэм. Задания и аресты ведут бэт-агентов к победе.</div>
-    <div class="rule"><b>👀 Следи за картами.</b> Над тем, кто несёт улику, видна карта. Если агент подобрал улику и не несёт её на анализ — возможно, он её прячет.</div>
+    <div class="rule"><b>🎭 Особые роли.</b> 🔎 Детектив сужает улики, 💉 Медик прививает, 🔧 Инженер видит в темноте, 💣 Подрывник ставит ловушки, а 🤡 Шутник хочет, чтобы его арестовали.</div>
+    <div class="rule"><b>🗺 Три карты.</b> Бэт-пещера, Лечебница Аркхэм и Башня Уэйн. Нажми M или кнопку карты в игре, чтобы свериться с планом.</div>
   </div>
 </div>
 
@@ -216,21 +245,22 @@ body.small #toasts { top: auto; bottom: calc(max(12px, env(safe-area-inset-botto
   <div class="panel" id="taskPanel"><button class="ptog" id="taskTog" type="button" aria-expanded="true"><span class="label">Задания</span><span id="taskCnt" class="cnt"></span><span class="chev">▾</span></button><div class="bar"><i id="taskBar"></i></div><ul id="taskList" class="tasks"></ul></div>
   <div class="panel" id="dosPanel" hidden><button class="ptog" id="dosTog" type="button" aria-expanded="true"><span class="label">Досье улик</span><span id="dosCnt" class="cnt"></span><span class="chev">▾</span></button><div id="dossier" class="dossier"></div></div>
 </div>
-<div id="hudTR" class="hud" hidden><span id="roleBadge" class="role crew">Бэт-агент</span><span id="codeBadge" class="code"></span></div>
+<div id="hudTR" class="hud" hidden><button id="roleBadge" class="role crew" type="button">Бэт-агент</button><span id="codeBadge" class="code"></span><button id="mapBtn" class="mapbtn" type="button" hidden aria-label="Карта">🗺 <span>Карта</span></button></div>
+<div id="roleCard" class="rolecard" hidden></div>
+<div id="miniMap" class="modal" hidden><div class="mmwrap"><canvas id="mmCan" aria-label="План карты"></canvas><p class="empty">Нажми в любом месте или M, чтобы закрыть</p></div></div>
 <div id="infBanner" hidden></div>
 <div id="actions" hidden>
   <button class="act kill" id="aKill" type="button" hidden><span class="key">Q</span><span class="ic">☣</span>Заразить</button>
   <button class="act" id="aSab" type="button" hidden><span class="key">F</span><span class="ic">💡</span>Свет</button>
+  <button class="act abil" id="aAbil" type="button" hidden><span class="key">R</span><span class="ic">✨</span><span id="aAbilT">Способность</span></button>
   <button class="act" id="aUse" type="button"><span class="key">E</span><span class="ic">✋</span><span id="aUseT">Действие</span></button>
 </div>
 <div id="stick" hidden><div id="knob"></div></div>
 <div id="lobbyPanel" class="panel" hidden>
   <div class="row" style="justify-content:space-between"><h2 style="margin:0">Игра <span id="lpCode" style="color:var(--gold)"></span></h2><button id="leave" class="btn ghost" style="font-size:14px;padding:7px 12px">Выйти</button></div>
   <div id="lpPlayers" class="plist"></div>
-  <div id="lpHost" class="row" style="justify-content:space-between" hidden>
-    <div class="row"><span class="label">Агентов Джокера</span><div class="seg" id="trSeg"><button type="button" data-tr="1" class="on">1</button><button type="button" data-tr="2">2</button></div></div>
-    <button id="start" class="btn">Начать</button>
-  </div>
+  <div id="lpSetup" class="col setup"></div>
+  <div id="lpHost" class="row" style="justify-content:flex-end;margin-top:10px" hidden><button id="start" class="btn">Начать</button></div>
   <div id="lpWait" class="empty" hidden>Ждём, когда хост начнёт игру. Пока можно побегать по залу.</div>
   <div id="lpHint" class="empty"></div>
 </div>
@@ -265,53 +295,22 @@ body.small #toasts { top: auto; bottom: calc(max(12px, env(safe-area-inset-botto
 <script>
 (() => {
 'use strict';
+// ---------- 00-core.js ----------
 // ====================================================================
 //  CONSTANTS
 // ====================================================================
 let W = 960, H = 600;
-const MW = 1800, MH = 1200, R = 14;
+const R = 14; // body radius of an agent in world units
 const COLORS = [
   ['Красный', '#e5484d'], ['Синий', '#3e63dd'], ['Зелёный', '#30a46c'], ['Жёлтый', '#f5d90a'], ['Оранжевый', '#f76b15'],
   ['Фиолетовый', '#8e4ec6'], ['Розовый', '#e93d82'], ['Бирюзовый', '#12a594'], ['Белый', '#e8e8ee'], ['Чёрный', '#3a3a46'],
 ];
-const ROOMS = [
-  { name: 'Зал совещаний', x: 700, y: 450, w: 400, h: 300, floor: '#271f31', tile: '#2f2540' },
-  { name: 'Бэт-компьютер', x: 150, y: 120, w: 400, h: 300, floor: '#141f36', tile: '#192744' },
-  { name: 'Арсенал', x: 750, y: 70, w: 300, h: 230, floor: '#22262f', tile: '#2a2f3a' },
-  { name: 'Лаборатория', x: 1250, y: 120, w: 400, h: 300, floor: '#122b29', tile: '#173633' },
-  { name: 'Гараж', x: 150, y: 780, w: 400, h: 300, floor: '#1f2127', tile: '#26282f' },
-  { name: 'Медблок', x: 750, y: 900, w: 300, h: 230, floor: '#1a2836', tile: '#203242' },
-  { name: 'Генераторная', x: 1250, y: 780, w: 400, h: 300, floor: '#2e2217', tile: '#382a1c' },
-];
-const HALLS = [
-  { x: 500, y: 220, w: 800, h: 80 }, { x: 500, y: 900, w: 800, h: 80 },
-  { x: 860, y: 280, w: 80, h: 210 }, { x: 860, y: 720, w: 80, h: 200 },
-  { x: 300, y: 390, w: 80, h: 420 }, { x: 1420, y: 390, w: 80, h: 420 },
-  { x: 360, y: 560, w: 370, h: 80 }, { x: 1070, y: 560, w: 370, h: 80 },
-];
-const WALK = [...ROOMS, ...HALLS];
-const TABLE = { x: 900, y: 600, r: 70 };
-const FIXPT = { x: 1600, y: 820 };
-const ANTI = { x: 1020, y: 1010 };
-const LAB = { x: 400, y: 300 };
-const ST = [
-  { n: 'Загрузить данные', room: 1, x: 220, y: 240, k: 'hold' },
-  { n: 'Взломать шифр Джокера', room: 1, x: 500, y: 380, k: 'code' },
-  { n: 'Зарядить бэтаранги', room: 2, x: 900, y: 105, k: 'hold' },
-  { n: 'Синтез антидота', room: 3, x: 1320, y: 165, k: 'wires' },
-  { n: 'Уничтожить вирусы', room: 3, x: 1600, y: 380, k: 'virus' },
-  { n: 'Соединить провода', room: 6, x: 1300, y: 1040, k: 'wires' },
-  { n: 'Перезапуск генератора', room: 6, x: 1520, y: 1040, k: 'code' },
-  { n: 'Заправить бэтмобиль', room: 4, x: 210, y: 1040, k: 'hold' },
-  { n: 'Настроить радар', room: 4, x: 500, y: 820, k: 'virus' },
-  { n: 'Сканирование', room: 5, x: 790, y: 1095, k: 'hold' },
-  { n: 'Сортировка лекарств', room: 5, x: 930, y: 1095, k: 'wires' },
-  { n: 'Откалибровать бэт-сигнал', room: 0, x: 1060, y: 485, k: 'virus' },
-];
 const TASKS_PER = 6, INF_CD = 28, SAB_CD = 45, SAB_TIME = 35, MEET_TIME = 75, INF_RANGE = 90, INF_TIME = 45;
+const TRAP_CD = 35, TRAP_R = 40, VAC_RANGE = 95;
 const VIS = { crew: 250, tr: 330, dark: 105 };
-const isTouch = matchMedia('(pointer: coarse)').matches;
+const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 const $ = id => document.getElementById(id);
+const pad = (s, n) => (s + ' '.repeat(n)).slice(0, Math.max(n, s.length));
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -322,8 +321,39 @@ const strip = s => Array.from(String(s || '')).filter(ch => { const c = ch.codeP
 const cleanName = s => strip(s).trim().slice(0, 14);
 const TAU = Math.PI * 2;
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-const roomAt = (x, y) => { const r = ROOMS.find(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h); return r ? r.name : 'Коридор'; };
 
+// ====================================================================
+//  AUDIO
+// ====================================================================
+let ac = null;
+function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
+function tone(f, d = .1, type = 'square', v = .04, slide = 0, delay = 0) {
+  if (!ac) return;
+  try {
+    const t0 = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t0 + d);
+    g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+    o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + d + .02);
+  } catch (e) {}
+}
+const sfx = {
+  task: () => { tone(660, .1, 'triangle', .06); tone(990, .16, 'triangle', .06, 0, .09); },
+  infect: () => { tone(240, .4, 'sine', .06, -160); tone(480, .2, 'square', .02, 300, .1); },
+  siren: () => { for (let i = 0; i < 3; i++) tone(520, .3, 'sawtooth', .05, 380, i * .32); },
+  vote: () => tone(880, .06, 'triangle', .05),
+  eject: () => tone(400, 1.2, 'sine', .05, -320),
+  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .25, 'triangle', .06, 0, i * .14)),
+  lose: () => [392, 330, 262].forEach((f, i) => tone(f, .3, 'sawtooth', .04, 0, i * .2)),
+  laugh: () => { for (let i = 0; i < 6; i++) tone(380 + (i % 2) * 110, .08, 'square', .03, -60, i * .09); },
+  card: () => { tone(1300, .05, 'triangle', .04); tone(1700, .07, 'triangle', .04, 0, .05); },
+  clue: () => [784, 988, 1175].forEach((f, i) => tone(f, .14, 'sine', .05, 0, i * .1)),
+  click: () => tone(520, .04, 'triangle', .03, 200),
+  shield: () => { tone(900, .12, 'sine', .05, 400); tone(1350, .2, 'sine', .04, 300, .08); },
+};
+
+
+// ---------- 10-net.js ----------
 // ====================================================================
 //  NETWORK: the artifact `room` capability, a BroadcastChannel stand-in
 //  across tabs, or a local room full of bots.
@@ -426,54 +456,207 @@ async function unseal(pub, str) {
   return JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(a) }, key, unb64(b))));
 }
 
-// ====================================================================
-//  AUDIO
-// ====================================================================
-let ac = null;
-function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
-function tone(f, d = .1, type = 'square', v = .04, slide = 0, delay = 0) {
-  if (!ac) return;
-  try {
-    const t0 = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t0);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t0 + d);
-    g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
-    o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + d + .02);
-  } catch (e) {}
-}
-const sfx = {
-  task: () => { tone(660, .1, 'triangle', .06); tone(990, .16, 'triangle', .06, 0, .09); },
-  infect: () => { tone(240, .4, 'sine', .06, -160); tone(480, .2, 'square', .02, 300, .1); },
-  siren: () => { for (let i = 0; i < 3; i++) tone(520, .3, 'sawtooth', .05, 380, i * .32); },
-  vote: () => tone(880, .06, 'triangle', .05),
-  eject: () => tone(400, 1.2, 'sine', .05, -320),
-  win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .25, 'triangle', .06, 0, i * .14)),
-  lose: () => [392, 330, 262].forEach((f, i) => tone(f, .3, 'sawtooth', .04, 0, i * .2)),
-  laugh: () => { for (let i = 0; i < 6; i++) tone(380 + (i % 2) * 110, .08, 'square', .03, -60, i * .09); },
-  card: () => { tone(1300, .05, 'triangle', .04); tone(1700, .07, 'triangle', .04, 0, .05); },
-  clue: () => [784, 988, 1175].forEach((f, i) => tone(f, .14, 'sine', .05, 0, i * .1)),
-  click: () => tone(520, .04, 'triangle', .03, 200),
-};
 
+// ---------- 20-maps.js ----------
 // ====================================================================
-//  WORLD & NAVIGATION
+//  MAPS
+//  A map is plain data: rooms + halls (the walkable union), the meeting
+//  table, three service points (antidote, clue analyser, light switch),
+//  twelve task stations, a palette and a function that draws its props.
+//  tests/maps.test.js checks every map for reachability.
 // ====================================================================
-function inRectShrunk(x, y, r, q) { return x >= q.x + r && x <= q.x + q.w - r && y >= q.y + r && y <= q.y + q.h - r; }
+const MAPS = [
+  {
+    id: 'cave', name: 'Бэт-пещера', blurb: 'Сырые своды, бэт-компьютер и гараж с бэтмобилем.',
+    w: 1800, h: 1200, rock: '#0a0b12', wall: '#3a3f55', hall: '#1b1f2e', accent: '#ffd21f',
+    rooms: [
+      { name: 'Зал совещаний', x: 700, y: 450, w: 400, h: 300, floor: '#271f31', tile: '#2f2540' },
+      { name: 'Бэт-компьютер', x: 150, y: 120, w: 400, h: 300, floor: '#141f36', tile: '#192744' },
+      { name: 'Арсенал', x: 750, y: 70, w: 300, h: 230, floor: '#22262f', tile: '#2a2f3a' },
+      { name: 'Лаборатория', x: 1250, y: 120, w: 400, h: 300, floor: '#122b29', tile: '#173633' },
+      { name: 'Гараж', x: 150, y: 780, w: 400, h: 300, floor: '#1f2127', tile: '#26282f' },
+      { name: 'Медблок', x: 750, y: 900, w: 300, h: 230, floor: '#1a2836', tile: '#203242' },
+      { name: 'Генераторная', x: 1250, y: 780, w: 400, h: 300, floor: '#2e2217', tile: '#382a1c' },
+    ],
+    halls: [
+      { x: 500, y: 220, w: 800, h: 80 }, { x: 500, y: 900, w: 800, h: 80 },
+      { x: 860, y: 280, w: 80, h: 210 }, { x: 860, y: 720, w: 80, h: 200 },
+      { x: 300, y: 390, w: 80, h: 420 }, { x: 1420, y: 390, w: 80, h: 420 },
+      { x: 360, y: 560, w: 370, h: 80 }, { x: 1070, y: 560, w: 370, h: 80 },
+    ],
+    table: { x: 900, y: 600, r: 70 }, fix: { x: 1600, y: 820 }, anti: { x: 1020, y: 1010 }, lab: { x: 400, y: 300 },
+    stations: [
+      ['Загрузить данные', 220, 240, 'hold'], ['Взломать шифр Джокера', 500, 380, 'code'], ['Зарядить бэтаранги', 900, 105, 'hold'],
+      ['Синтез антидота', 1320, 165, 'wires'], ['Уничтожить вирусы', 1600, 380, 'virus'], ['Соединить провода', 1300, 1040, 'wires'],
+      ['Перезапуск генератора', 1520, 1040, 'code'], ['Заправить бэтмобиль', 210, 1040, 'hold'], ['Настроить радар', 500, 820, 'virus'],
+      ['Сканирование', 790, 1095, 'hold'], ['Сортировка лекарств', 930, 1095, 'wires'], ['Откалибровать бэт-сигнал', 1060, 485, 'virus'],
+    ],
+    blinks: [[200, 160, '#5aa8ff'], [260, 160, '#5aa8ff'], [400, 170, '#5dff8a'], [1460, 905, '#ffb02a'], [1330, 316, '#b46cff']],
+    props(g, sr) {
+      g.fillStyle = '#0a1a3a'; rr(g, 180, 140, 140, 60, 6); g.fill(); g.strokeStyle = '#3e7bff'; g.lineWidth = 2; g.stroke();
+      g.fillStyle = '#0a1a3a'; rr(g, 330, 150, 90, 50, 6); g.fill(); g.stroke();
+      for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(90,168,255,.5)'; g.fillRect(190, 150 + i * 8, 40 + sr() * 80, 3); }
+      for (let i = 0; i < 4; i++) { g.fillStyle = '#3a3f4c'; g.fillRect(780 + i * 70, 250, 50, 30); g.save(); g.translate(805 + i * 70, 265); batLogo(g, 22, '#ffd21f'); g.restore(); }
+      for (const [x, y] of [[1300, 300], [1460, 300], [1560, 200]]) {
+        g.fillStyle = '#2a4a48'; rr(g, x, y, 90, 34, 5); g.fill();
+        for (let k = 0; k < 3; k++) { g.fillStyle = ['#5dff8a', '#b46cff', '#5aa8ff'][k]; g.beginPath(); g.arc(x + 18 + k * 26, y + 17, 7, 0, TAU); g.fill(); }
+      }
+      g.save(); g.translate(350, 950);
+      g.fillStyle = 'rgba(0,0,0,.5)'; rr(g, -88, -26, 182, 62, 24); g.fill();
+      g.fillStyle = '#111219'; g.beginPath(); g.moveTo(-90, 0); g.lineTo(-60, -24); g.lineTo(60, -24); g.lineTo(96, -6); g.lineTo(96, 6); g.lineTo(60, 24); g.lineTo(-60, 24); g.closePath(); g.fill();
+      g.fillStyle = '#2a3a5a'; rr(g, -10, -14, 40, 28, 8); g.fill();
+      g.fillStyle = '#ffd21f'; g.fillRect(90, -14, 6, 8); g.fillRect(90, 6, 6, 8); g.fillStyle = '#ff5a1f'; g.fillRect(-96, -10, 8, 20);
+      g.restore();
+      for (let i = 0; i < 3; i++) { g.fillStyle = '#d8e4ef'; rr(g, 790 + i * 80, 960, 50, 80, 8); g.fill(); g.fillStyle = '#5aa8ff'; rr(g, 790 + i * 80, 960, 50, 20, 8); g.fill(); }
+      g.fillStyle = '#4a3a24'; rr(g, 1380, 850, 160, 110, 10); g.fill(); g.strokeStyle = '#ffb02a'; g.lineWidth = 3; g.stroke();
+      g.fillStyle = '#1a1208'; g.beginPath(); g.arc(1460, 905, 34, 0, TAU); g.fill();
+      // stalactite shadows along the cave walls
+      for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(0,0,0,.35)'; const x = sr() * 1800; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 18, 0); g.lineTo(x + 9, 30 + sr() * 50); g.fill(); }
+    },
+  },
+  {
+    id: 'arkham', name: 'Лечебница Аркхэм', blurb: 'Камеры, лазарет и двор под прожекторами. Длинные коридоры.',
+    w: 2000, h: 1300, rock: '#0b0f0d', wall: '#3d4a44', hall: '#1a211e', accent: '#7dff9a',
+    rooms: [
+      { name: 'Холл', x: 800, y: 500, w: 400, h: 300, floor: '#1f2a26', tile: '#26332e' },
+      { name: 'Камеры', x: 120, y: 120, w: 480, h: 300, floor: '#202423', tile: '#272c2a' },
+      { name: 'Столовая', x: 800, y: 100, w: 400, h: 260, floor: '#2a2419', tile: '#332b1e' },
+      { name: 'Лазарет', x: 1400, y: 120, w: 460, h: 300, floor: '#1b2a30', tile: '#21343b' },
+      { name: 'Котельная', x: 120, y: 880, w: 480, h: 300, floor: '#2b1d17', tile: '#35241c' },
+      { name: 'Видеонаблюдение', x: 1400, y: 880, w: 460, h: 300, floor: '#161c2c', tile: '#1c2336' },
+      { name: 'Двор', x: 800, y: 960, w: 400, h: 260, floor: '#18261a', tile: '#1d2e20' },
+    ],
+    halls: [
+      { x: 560, y: 230, w: 880, h: 80 }, { x: 560, y: 1000, w: 880, h: 80 },
+      { x: 320, y: 400, w: 80, h: 500 }, { x: 1600, y: 400, w: 80, h: 500 },
+      { x: 960, y: 340, w: 80, h: 180 }, { x: 960, y: 780, w: 80, h: 200 },
+      { x: 380, y: 610, w: 440, h: 80 }, { x: 1180, y: 610, w: 440, h: 80 },
+    ],
+    table: { x: 1000, y: 650, r: 66 }, fix: { x: 560, y: 1140 }, anti: { x: 1800, y: 380 }, lab: { x: 1620, y: 950 },
+    stations: [
+      ['Проверить замки камер', 200, 200, 'hold'], ['Пересчитать заключённых', 540, 380, 'code'],
+      ['Проверить еду на яд', 880, 170, 'virus'], ['Отдраить котлы', 1130, 300, 'hold'],
+      ['Сортировка лекарств', 1480, 200, 'wires'], ['Стерилизация', 1790, 190, 'hold'],
+      ['Сбросить давление', 200, 1110, 'hold'], ['Починить трубы', 520, 940, 'wires'],
+      ['Перемотать записи', 1480, 1110, 'code'], ['Настроить камеры', 1790, 1120, 'virus'],
+      ['Закрыть ворота', 860, 1160, 'code'], ['Проверить прожектор', 1140, 1160, 'hold'],
+    ],
+    blinks: [[1450, 930, '#ff4d5e'], [1500, 930, '#5aa8ff'], [1550, 930, '#5dff8a'], [300, 1000, '#ffb02a'], [1000, 1000, '#ffd21f']],
+    props(g, sr) {
+      // cell doors with bars
+      for (let i = 0; i < 6; i++) { const x = 140 + i * 76; g.fillStyle = '#161918'; g.fillRect(x, 130, 60, 70); g.strokeStyle = '#5a6a62'; g.lineWidth = 3; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(x + 8 + k * 11, 132); g.lineTo(x + 8 + k * 11, 198); g.stroke(); } }
+      // dining tables
+      for (let i = 0; i < 3; i++) { g.fillStyle = '#4a3a24'; rr(g, 860 + i * 110, 210, 80, 26, 5); g.fill(); g.fillStyle = '#3a2e1c'; g.fillRect(860 + i * 110, 240, 80, 6); g.fillRect(860 + i * 110, 202, 80, 6); }
+      // infirmary beds
+      for (let i = 0; i < 4; i++) { g.fillStyle = '#d8e4ef'; rr(g, 1440 + i * 95, 260, 56, 90, 8); g.fill(); g.fillStyle = '#7dff9a'; rr(g, 1440 + i * 95, 260, 56, 20, 8); g.fill(); }
+      // boiler and pipes
+      g.fillStyle = '#5a3a24'; g.beginPath(); g.arc(330, 1030, 70, 0, TAU); g.fill(); g.strokeStyle = '#ff8a3a'; g.lineWidth = 4; g.stroke();
+      g.fillStyle = '#2a1208'; g.beginPath(); g.arc(330, 1030, 40, 0, TAU); g.fill();
+      g.strokeStyle = '#6a4a34'; g.lineWidth = 10; g.beginPath(); g.moveTo(400, 1030); g.lineTo(580, 1030); g.moveTo(330, 960); g.lineTo(330, 900); g.stroke();
+      // surveillance wall of monitors
+      for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) { g.fillStyle = '#0a1430'; rr(g, 1430 + i * 70, 900 + k * 48, 60, 40, 4); g.fill(); g.strokeStyle = '#3e7bff'; g.lineWidth = 1.5; g.stroke(); g.fillStyle = 'rgba(90,168,255,.25)'; g.fillRect(1436 + i * 70, 906 + k * 48, 48, 26); }
+      // yard: grass, fence, spotlight
+      for (let i = 0; i < 400; i++) { g.fillStyle = sr() < .5 ? '#1f3424' : '#142218'; g.fillRect(800 + sr() * 400, 960 + sr() * 260, 2, 4); }
+      g.strokeStyle = '#4a5a52'; g.lineWidth = 2; for (let x = 806; x < 1200; x += 14) { g.beginPath(); g.moveTo(x, 1212); g.lineTo(x, 1190); g.stroke(); }
+      g.fillStyle = '#3a4a42'; g.beginPath(); g.arc(1000, 1090, 16, 0, TAU); g.fill();
+      // hall checkerboard emblem
+      g.strokeStyle = 'rgba(125,255,154,.18)'; g.lineWidth = 4; g.beginPath(); g.arc(1000, 650, 120, 0, TAU); g.stroke();
+    },
+  },
+  {
+    id: 'tower', name: 'Башня Уэйн', blurb: 'Стекло и сталь: серверная, R&D и вертолётная площадка на крыше.',
+    w: 1900, h: 1250, rock: '#070a14', wall: '#4a5878', hall: '#1a2236', accent: '#5aa8ff',
+    rooms: [
+      { name: 'Переговорная', x: 750, y: 480, w: 400, h: 290, floor: '#1c2438', tile: '#222c44' },
+      { name: 'Серверная', x: 120, y: 100, w: 420, h: 280, floor: '#0f1a2a', tile: '#142236' },
+      { name: 'Кабинет директора', x: 750, y: 80, w: 400, h: 260, floor: '#2a2018', tile: '#33271d' },
+      { name: 'R&D', x: 1360, y: 100, w: 420, h: 280, floor: '#132a2a', tile: '#183434' },
+      { name: 'Ресепшен', x: 120, y: 480, w: 420, h: 290, floor: '#262836', tile: '#2d3040' },
+      { name: 'Офис', x: 1360, y: 480, w: 420, h: 290, floor: '#20263a', tile: '#262d44' },
+      { name: 'Вертолётная', x: 120, y: 880, w: 420, h: 280, floor: '#1c1e24', tile: '#22252c' },
+      { name: 'Кафе', x: 750, y: 920, w: 400, h: 250, floor: '#2c2219', tile: '#352a1f' },
+      { name: 'Энергоблок', x: 1360, y: 880, w: 420, h: 280, floor: '#2a2414', tile: '#332c18' },
+    ],
+    halls: [
+      { x: 500, y: 200, w: 900, h: 80 }, { x: 500, y: 990, w: 900, h: 80 },
+      { x: 500, y: 590, w: 290, h: 80 }, { x: 1110, y: 590, w: 290, h: 80 },
+      { x: 290, y: 340, w: 80, h: 180 }, { x: 290, y: 730, w: 80, h: 190 },
+      { x: 1530, y: 340, w: 80, h: 180 }, { x: 1530, y: 730, w: 80, h: 190 },
+      { x: 910, y: 300, w: 80, h: 220 }, { x: 910, y: 730, w: 80, h: 230 },
+    ],
+    table: { x: 950, y: 625, r: 66 }, fix: { x: 1720, y: 940 }, anti: { x: 1720, y: 330 }, lab: { x: 330, y: 250 },
+    stations: [
+      ['Перезагрузить сервер', 200, 170, 'hold'], ['Взломать файрвол Джокера', 470, 330, 'code'],
+      ['Открыть сейф', 820, 140, 'code'], ['Проверить почту', 1080, 290, 'wires'],
+      ['Собрать прототип', 1440, 170, 'wires'], ['Синтез вакцины', 1700, 170, 'virus'],
+      ['Проверить пропуска', 200, 720, 'hold'], ['Отправить отчёт', 1440, 540, 'wires'], ['Распечатать документы', 1720, 720, 'hold'],
+      ['Заправить вертолёт', 330, 1100, 'hold'], ['Перезапуск реактора', 1440, 1100, 'code'], ['Почистить кофемашину', 950, 1110, 'virus'],
+    ],
+    blinks: [[160, 120, '#5dff8a'], [180, 120, '#5dff8a'], [200, 120, '#ffd21f'], [1500, 960, '#ffd21f'], [1700, 140, '#b46cff']],
+    props(g, sr) {
+      // server racks
+      for (let i = 0; i < 5; i++) { g.fillStyle = '#0a0f1a'; rr(g, 140 + i * 70, 112, 50, 110, 4); g.fill(); g.strokeStyle = '#2a3a5a'; g.lineWidth = 2; g.stroke(); for (let k = 0; k < 8; k++) { g.fillStyle = sr() < .5 ? '#5dff8a' : '#5aa8ff'; g.fillRect(146 + i * 70, 120 + k * 12, 4, 3); } }
+      // director's desk + city window
+      g.fillStyle = 'rgba(90,168,255,.12)'; g.fillRect(760, 84, 380, 30); for (let x = 770; x < 1140; x += 22) { g.fillStyle = 'rgba(255,214,110,.4)'; g.fillRect(x, 92 + sr() * 14, 6, 6); }
+      g.fillStyle = '#4a3220'; rr(g, 880, 200, 140, 50, 6); g.fill(); g.fillStyle = '#1a1a1a'; rr(g, 920, 208, 60, 26, 3); g.fill();
+      // R&D: prototype suit on a stand
+      g.fillStyle = '#1a3a3a'; g.beginPath(); g.arc(1570, 240, 46, 0, TAU); g.fill(); g.strokeStyle = '#5dff8a'; g.lineWidth = 3; g.stroke();
+      g.save(); g.translate(1570, 245); batLogo(g, 56, '#0a1414'); g.restore();
+      // reception desk & plants
+      g.fillStyle = '#3a3e52'; rr(g, 200, 560, 220, 40, 18); g.fill(); g.fillStyle = '#5aa8ff'; g.fillRect(210, 566, 200, 4);
+      for (const [x, y] of [[150, 510], [500, 740], [1390, 510], [1750, 740]]) { g.fillStyle = '#1e4a2a'; g.beginPath(); g.arc(x, y, 16, 0, TAU); g.fill(); g.fillStyle = '#2e6b3c'; g.beginPath(); g.arc(x - 4, y - 4, 9, 0, TAU); g.fill(); }
+      // office desks
+      for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) { g.fillStyle = '#2e364e'; rr(g, 1430 + i * 110, 590 + k * 80, 80, 40, 4); g.fill(); g.fillStyle = '#5aa8ff'; g.fillRect(1460 + i * 110, 598 + k * 80, 20, 12); }
+      // helipad
+      g.strokeStyle = '#ffd21f'; g.lineWidth = 6; g.beginPath(); g.arc(330, 1020, 95, 0, TAU); g.stroke();
+      g.fillStyle = '#ffd21f'; g.font = '80px "Russo One", sans-serif'; g.textAlign = 'center'; g.fillText('H', 330, 1050);
+      // cafe tables
+      for (let i = 0; i < 3; i++) { g.fillStyle = '#5a4030'; g.beginPath(); g.arc(820 + i * 120, 990, 22, 0, TAU); g.fill(); }
+      g.fillStyle = '#3a3a44'; rr(g, 900, 1130, 100, 30, 6); g.fill();
+      // reactor
+      g.fillStyle = '#2a2410'; g.beginPath(); g.arc(1570, 1020, 64, 0, TAU); g.fill(); g.strokeStyle = '#ffd21f'; g.lineWidth = 4; g.stroke();
+      g.fillStyle = 'rgba(255,210,31,.35)'; g.beginPath(); g.arc(1570, 1020, 30, 0, TAU); g.fill();
+      // glass walls glint
+      g.strokeStyle = 'rgba(160,200,255,.08)'; g.lineWidth = 2; for (let i = 0; i < 60; i++) { const x = sr() * 1900, y = sr() * 1250; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y - 30); g.stroke(); }
+    },
+  },
+];
+
+// ---- the active map (module-wide, swapped by setMap)
+let MAP = MAPS[0], MW = 0, MH = 0, ROOMS = [], HALLS = [], WALK = [], TABLE = null, FIXPT = null, ANTI = null, LAB = null, ST = [];
+let mapIndex = -1;
+function setMap(i, paint = true) {
+  i = clamp(i | 0, 0, MAPS.length - 1);
+  if (i === mapIndex) return;
+  mapIndex = i; MAP = MAPS[i];
+  MW = MAP.w; MH = MAP.h; ROOMS = MAP.rooms; HALLS = MAP.halls; WALK = [...ROOMS, ...HALLS];
+  TABLE = MAP.table; FIXPT = MAP.fix; ANTI = MAP.anti; LAB = MAP.lab;
+  ST = MAP.stations.map(([n, x, y, k]) => ({ n, x, y, k, room: Math.max(0, ROOMS.findIndex(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)) }));
+  buildNav();
+  if (paint) renderMap();
+}
+const roomAt = (x, y) => { const r = ROOMS.find(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h); return r ? r.name : 'Коридор'; };
+
+// ---- collision: the agent's body (a circle) must lie inside the union of
+// rooms and halls; sampling the rim lets it pass where a hall meets a room
 function inAny(x, y) { for (const q of WALK) if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) return true; return false; }
-// the agent's whole body (a circle) must lie inside the rooms-and-halls union;
-// checking points around the circle lets it pass where a hall meets a room
-const RING = Array.from({ length: 12 }, (_, k) => [Math.cos(k / 12 * Math.PI * 2) * R, Math.sin(k / 12 * Math.PI * 2) * R]);
+const RING = Array.from({ length: 12 }, (_, k) => [Math.cos(k / 12 * TAU) * R, Math.sin(k / 12 * TAU) * R]);
 function walkable(x, y) {
   if (Math.hypot(x - TABLE.x, y - TABLE.y) < TABLE.r + R) return false;
   if (!inAny(x, y)) return false;
   for (const [dx, dy] of RING) if (!inAny(x + dx, y + dy)) return false;
   return true;
 }
-function spawnPos(i, n) { const a = (i / Math.max(1, n)) * TAU - Math.PI / 2; return { x: TABLE.x + Math.cos(a) * 115, y: TABLE.y + Math.sin(a) * 115 }; }
-// grid for bot path-finding
-const NC = 20, NX = MW / NC, NY = MH / NC, nav = new Uint8Array(NX * NY);
-for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) nav[y * NX + x] = walkable(x * NC + NC / 2, y * NC + NC / 2) ? 1 : 0;
-const navQ = new Int32Array(NX * NY), navFrom = new Int32Array(NX * NY);
+function spawnPos(i, n) { const a = (i / Math.max(1, n)) * TAU - Math.PI / 2; return { x: TABLE.x + Math.cos(a) * (TABLE.r + 45), y: TABLE.y + Math.sin(a) * (TABLE.r + 45) }; }
+
+// ---- navigation grid for bots (BFS over 20px cells)
+const NC = 20;
+let NX = 0, NY = 0, nav = null, navQ = null, navFrom = null;
+function buildNav() {
+  NX = Math.ceil(MW / NC); NY = Math.ceil(MH / NC);
+  nav = new Uint8Array(NX * NY); navQ = new Int32Array(NX * NY); navFrom = new Int32Array(NX * NY);
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) nav[y * NX + x] = walkable(x * NC + NC / 2, y * NC + NC / 2) ? 1 : 0;
+}
 function nearestCell(x, y) {
   const cx = clamp(Math.floor(x / NC), 0, NX - 1), cy = clamp(Math.floor(y / NC), 0, NY - 1);
   if (nav[cy * NX + cx]) return cy * NX + cx;
@@ -496,7 +679,6 @@ function findPath(sx, sy, tx, ty) {
   if (navFrom[t] < 0) return [];
   const pts = []; for (let i = t; i !== s; i = navFrom[i]) pts.push({ x: (i % NX) * NC + NC / 2, y: Math.floor(i / NX) * NC + NC / 2 });
   pts.reverse();
-  // drop points that lie on a straight line
   const out = []; for (let i = 0; i < pts.length; i++) {
     const a = out[out.length - 1], b = pts[i], c = pts[i + 1];
     if (a && c && ((a.x === b.x && b.x === c.x) || (a.y === b.y && b.y === c.y))) continue; out.push(b);
@@ -505,6 +687,111 @@ function findPath(sx, sy, tx, ty) {
   return out;
 }
 
+// ---- static map art, pre-rendered once per map
+let mapCv = null;
+function seeded(n) { let seed = n; return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function paintMap(g, m, scale, labels = true) {
+  const rooms = m.rooms, walk = [...m.rooms, ...m.halls], sr = seeded(7);
+  g.setTransform(scale, 0, 0, scale, 0, 0);
+  g.fillStyle = m.rock; g.fillRect(0, 0, m.w, m.h);
+  for (let i = 0; i < 1600; i++) { g.fillStyle = sr() < .5 ? 'rgba(255,255,255,.025)' : 'rgba(0,0,0,.3)'; g.beginPath(); g.arc(sr() * m.w, sr() * m.h, 4 + sr() * 18, 0, TAU); g.fill(); }
+  for (const q of walk) { g.fillStyle = m.wall; rr(g, q.x - 12, q.y - 12, q.w + 24, q.h + 24, 10); g.fill(); }
+  for (const q of walk) { g.fillStyle = shade(m.hall, .06); rr(g, q.x - 6, q.y - 6, q.w + 12, q.h + 12, 8); g.fill(); }
+  for (const q of m.halls) {
+    g.fillStyle = m.hall; g.fillRect(q.x, q.y, q.w, q.h);
+    g.strokeStyle = m.accent + '2a'; g.lineWidth = 2; g.setLineDash([14, 12]); g.beginPath();
+    if (q.w > q.h) { g.moveTo(q.x, q.y + q.h / 2); g.lineTo(q.x + q.w, q.y + q.h / 2); } else { g.moveTo(q.x + q.w / 2, q.y); g.lineTo(q.x + q.w / 2, q.y + q.h); }
+    g.stroke(); g.setLineDash([]);
+  }
+  for (const r of rooms) {
+    g.fillStyle = r.floor; g.fillRect(r.x, r.y, r.w, r.h);
+    g.fillStyle = r.tile;
+    for (let x = r.x; x < r.x + r.w; x += 40) for (let y = r.y; y < r.y + r.h; y += 40) if ((Math.round((x - r.x) / 40) + Math.round((y - r.y) / 40)) % 2 === 0) g.fillRect(x, y, Math.min(40, r.x + r.w - x), Math.min(40, r.y + r.h - y));
+    const lg = g.createLinearGradient(r.x, r.y, r.x, r.y + r.h); lg.addColorStop(0, 'rgba(255,255,255,.04)'); lg.addColorStop(1, 'rgba(0,0,0,.18)');
+    g.fillStyle = lg; g.fillRect(r.x, r.y, r.w, r.h);
+    g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1; g.strokeRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1);
+  }
+  for (const q of m.halls) { g.fillStyle = m.hall + '8c'; g.fillRect(q.x, q.y, q.w, q.h); }
+  m.props(g, sr);
+  // meeting table
+  const T = m.table;
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.arc(T.x + 6, T.y + 8, T.r, 0, TAU); g.fill();
+  const tg = g.createRadialGradient(T.x - 20, T.y - 20, 10, T.x, T.y, T.r);
+  tg.addColorStop(0, '#4a3a5a'); tg.addColorStop(1, '#2a2036'); g.fillStyle = tg; g.beginPath(); g.arc(T.x, T.y, T.r, 0, TAU); g.fill();
+  g.strokeStyle = '#ffd21f'; g.lineWidth = 3; g.stroke();
+  // service points
+  const A = m.anti, L = m.lab, F = m.fix;
+  g.fillStyle = '#e8f8ee'; rr(g, A.x - 18, A.y - 30, 36, 40, 5); g.fill(); g.strokeStyle = '#30a46c'; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = '#30a46c'; g.fillRect(A.x - 3, A.y - 24, 6, 20); g.fillRect(A.x - 10, A.y - 17, 20, 6);
+  g.fillStyle = '#10204a'; rr(g, L.x - 30, L.y - 26, 60, 44, 8); g.fill(); g.strokeStyle = '#5dff8a'; g.lineWidth = 2.5; g.stroke();
+  g.fillStyle = '#5dff8a'; g.font = '11px "Russo One", sans-serif'; g.textAlign = 'center'; g.fillText('АНАЛИЗ', L.x, L.y - 2); g.fillText('УЛИК', L.x, L.y + 11);
+  g.fillStyle = '#2a2a33'; rr(g, F.x - 18, F.y - 24, 36, 30, 4); g.fill(); g.strokeStyle = '#ffd21f'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#ffd21f'; g.font = '16px sans-serif'; g.fillText('⚡', F.x, F.y - 3);
+  for (const [, x, y] of m.stations) { g.fillStyle = 'rgba(0,0,0,.45)'; rr(g, x - 16, y - 16, 32, 32, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.5; g.stroke(); }
+  if (labels) for (const r of rooms) {
+    g.fillStyle = 'rgba(255,255,255,.24)'; g.font = '15px "Russo One", sans-serif'; g.textAlign = 'center';
+    g.fillText(r.name.toUpperCase(), r.x + r.w / 2, r.y + 24);
+  }
+}
+function renderMap() {
+  mapCv = mapCv || document.createElement('canvas');
+  const ms = (devicePixelRatio > 1 && innerWidth > 700) ? 1.5 : 1;
+  mapCv.width = Math.round(MW * ms); mapCv.height = Math.round(MH * ms);
+  paintMap(mapCv.getContext('2d'), MAP, ms);
+}
+// small preview used by the map picker
+const thumbCache = new Map();
+function mapThumb(i) {
+  if (thumbCache.has(i)) return thumbCache.get(i);
+  const m = MAPS[i], c = document.createElement('canvas'), s = 220 / m.w;
+  c.width = 220; c.height = Math.round(m.h * s);
+  paintMap(c.getContext('2d'), m, s, false);
+  const url = c.toDataURL(); thumbCache.set(i, url); return url;
+}
+
+setMap(0, false);
+
+// ---------- 25-roles.js ----------
+// ====================================================================
+//  ROLES
+//  team: who you win with. 'crew' — bat-agents, 'tr' — the Joker's agents,
+//  'jest' — the Jester, who wins alone by getting arrested.
+//  A special role only adds an ability; the team rules stay the same.
+// ====================================================================
+const ROLES = {
+  crew: { team: 'crew', name: 'Бэт-агент', icon: '🦇', color: '#5aa8ff',
+    desc: 'Выполняй задания, подбирай карты Джокера и анализируй их в Бэт-компьютере.' },
+  det:  { team: 'crew', name: 'Детектив', icon: '🔎', color: '#5aa8ff', special: true,
+    desc: 'Бэт-агент. Когда ты анализируешь улику, подозреваемых не три, а два.' },
+  med:  { team: 'crew', name: 'Медик', icon: '💉', color: '#5aa8ff', special: true, ability: 'vac',
+    desc: 'Бэт-агент с одной вакциной. Привитого агента (можно себя) следующее заражение не возьмёт.' },
+  eng:  { team: 'crew', name: 'Инженер', icon: '🔧', color: '#5aa8ff', special: true, ability: 'rfix',
+    desc: 'Бэт-агент. Видит в темноте и чинит свет откуда угодно.' },
+  jest: { team: 'jest', name: 'Шутник', icon: '🤡', color: '#ffb02a', special: true,
+    desc: 'Играешь сам за себя. Добейся, чтобы тебя арестовали, — и победишь в одиночку. Заданий у тебя нет.' },
+  tr:   { team: 'tr', name: 'Агент Джокера', icon: '🃏', color: '#b46cff',
+    desc: `Заражай агентов (Q). Через ${INF_TIME} секунд без антидота они переходят к Джокеру. Выключай свет (F).` },
+  bomb: { team: 'tr', name: 'Подрывник', icon: '💣', color: '#b46cff', special: true, ability: 'trap',
+    desc: 'Агент Джокера с газовой ловушкой: поставь её, и первый агент, который в неё наступит, заразится.' },
+};
+const SPECIALS = ['det', 'med', 'eng', 'bomb', 'jest'];
+const teamOf = r => (ROLES[r] || ROLES.crew).team;
+
+// Pick a role for every player. traitors: how many Joker agents; enabled:
+// which special roles the host switched on.
+function assignRoles(players, traitors, enabled) {
+  const order = shuffle(players), roles = new Map();
+  const tr = order.slice(0, traitors), rest = order.slice(traitors);
+  tr.forEach((p, i) => roles.set(p, i === 0 && enabled.includes('bomb') ? 'bomb' : 'tr'));
+  let k = 0;
+  // the Jester needs a crowd to fool
+  if (enabled.includes('jest') && players.length >= 6) roles.set(rest[k++], 'jest');
+  for (const r of ['det', 'med', 'eng']) if (enabled.includes(r) && k < rest.length - 1) roles.set(rest[k++], r);
+  for (; k < rest.length; k++) roles.set(rest[k], 'crew');
+  return roles;
+}
+
+// ---------- 30-draw.js ----------
 // ====================================================================
 //  DRAWING HELPERS
 // ====================================================================
@@ -570,65 +857,18 @@ function drawAgent(g, x, y, ci, o = {}) {
   g.restore();
 }
 
-// ---- pre-rendered map
-const mapCv = document.createElement('canvas');
-function renderMap() {
-  const ms = (devicePixelRatio > 1 && innerWidth > 700) ? 1.6 : 1;
-  mapCv.width = MW * ms; mapCv.height = MH * ms;
-  const g = mapCv.getContext('2d'); g.setTransform(ms, 0, 0, ms, 0, 0);
-  g.fillStyle = '#0a0b12'; g.fillRect(0, 0, MW, MH);
-  let seed = 7; const sr = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 1600; i++) { g.fillStyle = sr() < .5 ? 'rgba(255,255,255,.025)' : 'rgba(0,0,0,.3)'; g.beginPath(); g.arc(sr() * MW, sr() * MH, 4 + sr() * 18, 0, TAU); g.fill(); }
-  for (const q of WALK) { g.fillStyle = '#3a3f55'; rr(g, q.x - 12, q.y - 12, q.w + 24, q.h + 24, 10); g.fill(); }
-  for (const q of WALK) { g.fillStyle = '#20243a'; rr(g, q.x - 6, q.y - 6, q.w + 12, q.h + 12, 8); g.fill(); }
-  for (const q of HALLS) {
-    g.fillStyle = '#1b1f2e'; g.fillRect(q.x, q.y, q.w, q.h);
-    g.strokeStyle = 'rgba(255,210,31,.16)'; g.lineWidth = 2; g.setLineDash([14, 12]); g.beginPath();
-    if (q.w > q.h) { g.moveTo(q.x, q.y + q.h / 2); g.lineTo(q.x + q.w, q.y + q.h / 2); } else { g.moveTo(q.x + q.w / 2, q.y); g.lineTo(q.x + q.w / 2, q.y + q.h); }
-    g.stroke(); g.setLineDash([]);
-  }
-  for (const r of ROOMS) {
-    g.fillStyle = r.floor; g.fillRect(r.x, r.y, r.w, r.h);
-    g.fillStyle = r.tile;
-    for (let x = r.x; x < r.x + r.w; x += 40) for (let y = r.y; y < r.y + r.h; y += 40) if (((x - r.x) / 40 + (y - r.y) / 40) % 2 === 0) g.fillRect(x, y, 40, 40);
-    g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1; g.strokeRect(r.x + .5, r.y + .5, r.w - 1, r.h - 1);
-    g.fillStyle = 'rgba(255,255,255,.22)'; g.font = '15px "Russo One", sans-serif'; g.textAlign = 'center';
-    g.fillText(r.name.toUpperCase(), r.x + r.w / 2, r.y + 24);
-  }
-  for (const q of HALLS) { g.fillStyle = 'rgba(27,31,46,.55)'; g.fillRect(q.x, q.y, q.w, q.h); }
-  // meeting table with the bat-signal button
-  g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.arc(TABLE.x + 6, TABLE.y + 8, TABLE.r, 0, TAU); g.fill();
-  const tg = g.createRadialGradient(TABLE.x - 20, TABLE.y - 20, 10, TABLE.x, TABLE.y, TABLE.r);
-  tg.addColorStop(0, '#4a3a5a'); tg.addColorStop(1, '#2a2036'); g.fillStyle = tg; g.beginPath(); g.arc(TABLE.x, TABLE.y, TABLE.r, 0, TAU); g.fill();
-  g.strokeStyle = '#ffd21f'; g.lineWidth = 3; g.stroke();
-  // bat-computer screens + clue analyser
-  g.fillStyle = '#0a1a3a'; rr(g, 180, 140, 140, 60, 6); g.fill(); g.strokeStyle = '#3e7bff'; g.lineWidth = 2; g.stroke();
-  g.fillStyle = '#0a1a3a'; rr(g, 330, 150, 90, 50, 6); g.fill(); g.stroke();
-  for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(90,168,255,.5)'; g.fillRect(190, 150 + i * 8, 40 + sr() * 80, 3); }
-  g.fillStyle = '#10204a'; rr(g, LAB.x - 30, LAB.y - 26, 60, 44, 8); g.fill(); g.strokeStyle = '#5dff8a'; g.lineWidth = 2.5; g.stroke();
-  g.fillStyle = '#5dff8a'; g.font = '11px "Russo One", sans-serif'; g.textAlign = 'center'; g.fillText('АНАЛИЗ', LAB.x, LAB.y - 2); g.fillText('УЛИК', LAB.x, LAB.y + 11);
-  for (let i = 0; i < 4; i++) { g.fillStyle = '#3a3f4c'; g.fillRect(780 + i * 70, 250, 50, 30); g.save(); g.translate(805 + i * 70, 265); batLogo(g, 22, '#ffd21f'); g.restore(); }
-  for (const [x, y] of [[1300, 300], [1460, 300], [1560, 200]]) {
-    g.fillStyle = '#2a4a48'; rr(g, x, y, 90, 34, 5); g.fill();
-    for (let k = 0; k < 3; k++) { g.fillStyle = ['#5dff8a', '#b46cff', '#5aa8ff'][k]; g.beginPath(); g.arc(x + 18 + k * 26, y + 17, 7, 0, TAU); g.fill(); }
-  }
-  g.save(); g.translate(350, 950);
-  g.fillStyle = 'rgba(0,0,0,.5)'; rr(g, -88, -26, 182, 62, 24); g.fill();
-  g.fillStyle = '#111219'; g.beginPath(); g.moveTo(-90, 0); g.lineTo(-60, -24); g.lineTo(60, -24); g.lineTo(96, -6); g.lineTo(96, 6); g.lineTo(60, 24); g.lineTo(-60, 24); g.closePath(); g.fill();
-  g.fillStyle = '#2a3a5a'; rr(g, -10, -14, 40, 28, 8); g.fill();
-  g.fillStyle = '#ffd21f'; g.fillRect(90, -14, 6, 8); g.fillRect(90, 6, 6, 8); g.fillStyle = '#ff5a1f'; g.fillRect(-96, -10, 8, 20);
+// a Joker gas trap (only the Joker's team ever sees one)
+function drawTrap(g, x, y, t) {
+  g.save(); g.translate(x, y);
+  const p = .5 + Math.sin(t * 4) * .5;
+  g.strokeStyle = `rgba(180,108,255,${.35 + p * .4})`; g.lineWidth = 2; g.setLineDash([5, 5]);
+  g.beginPath(); g.arc(0, 0, TRAP_R, 0, TAU); g.stroke(); g.setLineDash([]);
+  sh(g, '#3a1a5a', () => g.arc(0, 0, 9, 0, TAU), 1.6);
+  g.fillStyle = '#5dff8a'; g.beginPath(); g.arc(0, 0, 3 + p * 2, 0, TAU); g.fill();
   g.restore();
-  for (let i = 0; i < 3; i++) { g.fillStyle = '#d8e4ef'; rr(g, 790 + i * 80, 960, 50, 80, 8); g.fill(); g.fillStyle = '#5aa8ff'; rr(g, 790 + i * 80, 960, 50, 20, 8); g.fill(); }
-  // antidote cabinet
-  g.fillStyle = '#e8f8ee'; rr(g, ANTI.x - 18, ANTI.y - 30, 36, 40, 5); g.fill(); g.strokeStyle = '#30a46c'; g.lineWidth = 2.5; g.stroke();
-  g.fillStyle = '#30a46c'; g.fillRect(ANTI.x - 3, ANTI.y - 24, 6, 20); g.fillRect(ANTI.x - 10, ANTI.y - 17, 20, 6);
-  g.fillStyle = '#4a3a24'; rr(g, 1380, 850, 160, 110, 10); g.fill(); g.strokeStyle = '#ffb02a'; g.lineWidth = 3; g.stroke();
-  g.fillStyle = '#1a1208'; g.beginPath(); g.arc(1460, 905, 34, 0, TAU); g.fill();
-  g.fillStyle = '#2a2a33'; rr(g, FIXPT.x - 18, FIXPT.y - 24, 36, 30, 4); g.fill(); g.strokeStyle = '#ffd21f'; g.lineWidth = 2; g.stroke();
-  g.fillStyle = '#ffd21f'; g.font = '16px sans-serif'; g.textAlign = 'center'; g.fillText('⚡', FIXPT.x, FIXPT.y - 3);
-  for (const s of ST) { g.fillStyle = 'rgba(0,0,0,.45)'; rr(g, s.x - 16, s.y - 16, 32, 32, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.5; g.stroke(); }
 }
 
+// ---------- 40-state.js ----------
 // ====================================================================
 //  CLIENT STATE
 // ====================================================================
@@ -636,7 +876,8 @@ let canvas = $('c'), ctx = canvas.getContext('2d');
 let me = { x: TABLE.x, y: TABLE.y + 115, facing: 1, wp: 0, moving: false };
 let myName = cleanName(store.get('aj_name')) || '', myColor = +(store.get('aj_color') || Math.floor(Math.random() * 10)) % 10;
 let code = null, G = null, prevG = null;
-let role = null, mates = [], myInf = 0, statusStr = '', infList = [];
+let role = null, spec = null, mates = [], myInf = 0, statusStr = '', infList = [];   // role = team, spec = role id
+let teamTraps = [], myUses = 0, blockedSeen = 0, abilCd = 0;
 let myTasks = [], doneTasks = [];
 let blob = null;
 let infCdLocal = 0, sabCdLocal = 0;
@@ -646,7 +887,9 @@ let time = 0, camX = 0, camY = 0;
 let chatSeq = 0, seenChat = new Map(), myVoteMn = -1;
 let ejectAnim = null, fx = [];
 const others = new Map();
-let hostMissing = 0, botCount = 6, botTr = 1;
+let hostMissing = 0, botCount = 6;
+let setup = (() => { try { return { ...defaultCfg(), ...JSON.parse(store.get('aj_setup') || '{}') }; } catch (e) { return defaultCfg(); } })();
+const saveSetup = () => store.set('aj_setup', JSON.stringify(setup));
 
 const meIdx = () => (G && G.pl ? G.pl.indexOf(myPeer()) : -1);
 const idxOf = peer => (G && G.pl ? G.pl.indexOf(peer) : -1);
@@ -663,6 +906,8 @@ function colorI(i) { if (!G || !G.pl || i < 0) return 0; const p = peersAll().fi
 const arrested = i => !!(G && G.dd && G.dd.includes(i));
 const iAmOut = () => role === 'spec' || arrested(meIdx());
 
+
+// ---------- 45-home.js ----------
 // ====================================================================
 //  HOME
 // ====================================================================
@@ -682,12 +927,35 @@ function needName() {
   if (!myName) { $('nick').focus(); $('nick').classList.add('shake'); setTimeout(() => $('nick').classList.remove('shake'), 300); toast('Сначала введи имя'); return false; }
   return true;
 }
+// ---- match setup editor: map, number of Joker agents, special roles.
+// Shared by the bot game on the home screen and the online host's lobby.
+function setupEditor(el, cfg, onChange) {
+  const desc = el.dataset.desc || '';
+  el.innerHTML = `<div class="label">Карта</div>
+    <div class="maps">${MAPS.map((m, i) => `<button type="button" class="mapc ${cfg.map === i ? 'on' : ''}" data-map="${i}"><img src="${mapThumb(i)}" alt=""><b>${esc(m.name)}</b><span>${esc(m.blurb)}</span></button>`).join('')}</div>
+    <div class="row" style="justify-content:space-between"><span class="label">Агентов Джокера</span><div class="seg">${[1, 2].map(n => `<button type="button" data-tr="${n}" class="${cfg.tr === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+    <div class="label">Особые роли</div>
+    <div class="rchips">${SPECIALS.map(r => `<button type="button" class="rchip ${ROLES[r].team} ${cfg.roles.includes(r) ? 'on' : ''}" data-role="${r}" aria-pressed="${cfg.roles.includes(r)}"><span>${ROLES[r].icon}</span>${esc(ROLES[r].name)}</button>`).join('')}</div>
+    <div class="rdesc">${desc ? esc(desc) : 'Нажми на роль, чтобы включить или выключить её. Шутник появляется от 6 игроков, второй агент Джокера — от 7.'}</div>`;
+  el.onclick = e => {
+    const m = e.target.closest('[data-map]'), t = e.target.closest('[data-tr]'), r = e.target.closest('[data-role]');
+    if (!m && !t && !r) return;
+    if (m) cfg.map = +m.dataset.map;
+    if (t) cfg.tr = +t.dataset.tr;
+    if (r) { const id = r.dataset.role; cfg.roles = cfg.roles.includes(id) ? cfg.roles.filter(x => x !== id) : [...cfg.roles, id]; el.dataset.desc = `${ROLES[id].icon} ${ROLES[id].name}: ${ROLES[id].desc}`; }
+    sfx.click(); onChange(cfg); setupEditor(el, cfg, onChange);
+  };
+}
+function setupSummary(cfg) {
+  const m = MAPS[cfg.map | 0];
+  return `<div class="row" style="gap:8px"><img class="mini" src="${mapThumb(cfg.map | 0)}" alt=""><div><b>${esc(m.name)}</b><div class="empty">Агентов Джокера: ${cfg.tr} · ${cfg.roles.length ? cfg.roles.map(r => ROLES[r].icon + ' ' + ROLES[r].name).join(', ') : 'без особых ролей'}</div></div></div>`;
+}
 function segInit(id, attr, set) {
   const box = $(id);
   box.onclick = e => { const b = e.target.closest('button'); if (!b) return; box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); set(+b.dataset[attr]); sfx.click(); };
 }
 segInit('botSeg', 'n', v => { botCount = v; });
-segInit('botTrSeg', 'tr', v => { botTr = v; });
+setupEditor($('botSetup'), setup, cfg => { setup = cfg; saveSetup(); });
 $('create').onclick = () => {
   audio(); if (!needName()) return;
   Net.room = Net.online;
@@ -699,8 +967,9 @@ $('joinCode').onclick = () => { audio(); if (!needName()) return; const c = ($('
 $('games').addEventListener('click', e => { const b = e.target.closest('[data-join]'); if (!b) return; audio(); if (!needName()) return; Net.room = Net.online; enterGame(b.dataset.join, false); });
 $('playBots').onclick = () => {
   audio(); if (!needName()) return;
-  Net.room = botRoom(); enterGame('bots', true);
-  HG.cfg.tr = botTr; spawnBots(botCount);
+  setMap(setup.map);
+  Net.room = botRoom(); enterGame('bots', true, JSON.parse(JSON.stringify(setup)));
+  spawnBots(botCount);
   setTimeout(hostStart, 300);
 };
 function renderGamesList() {
@@ -715,14 +984,14 @@ function renderGamesList() {
   if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
 }
 
-function enterGame(c, host) {
-  code = c; G = null; prevG = null; role = null; HG = null; myInf = 0; statusStr = '';
+function enterGame(c, host, cfg) {
+  code = c; G = null; prevG = null; role = null; spec = null; HG = null; myInf = 0; statusStr = ''; lobbyEditorOn = false;
   others.clear(); seenChat.clear(); resetHost();
   const used = new Set(peersAll().filter(p => p.presence && p.presence.gm === c && !p.isMe).map(p => p.presence.c));
   if (used.has(myColor)) { for (let i = 0; i < 10; i++) if (!used.has(i)) { myColor = i; break; } }
   const sp = spawnPos(Math.floor(Math.random() * 8), 8); me.x = sp.x; me.y = sp.y;
   setPres({ gm: c, n: myName, c: myColor, k: myPub, x: Math.round(me.x), y: Math.round(me.y), f: 1, mv: 0, h: host ? 1 : null, hs: host ? Date.now() : null, g: null, b: null, v: null, ch: null });
-  if (host) { HG = { ph: 'lobby', code: c, pl: [], nm: [], cl: [], cfg: { tr: 1 }, ep: 0 }; HS.dirty = true; }
+  if (host) { HG = lobbyState(cfg || JSON.parse(JSON.stringify(setup))); HS.dirty = true; }
   $('home').hidden = true; hostMissing = 0;
   showLobbyUI(!botMode());
   if (!botMode()) toast(host ? 'Игра создана. Скажи друзьям код ' + c : 'Подключаемся к игре ' + c + '…');
@@ -730,7 +999,7 @@ function enterGame(c, host) {
 function leaveGame(msg) {
   closeTask(); $('meet').hidden = true; $('endScr').hidden = true; showLobbyUI(false); showHud(false); $('infBanner').hidden = true;
   setPres({ gm: null, h: null, hs: null, g: null, b: null, v: null, ch: null });
-  code = null; G = null; HG = null; role = null;
+  code = null; G = null; HG = null; role = null; spec = null; $('miniMap').hidden = true;
   if (botMode()) Net.room = Net.online;
   $('home').hidden = false;
   if (msg) toast(msg);
@@ -751,8 +1020,8 @@ function splash(title, html, color, ms = 3500) {
 }
 
 function showLobbyUI(on) { $('lobbyPanel').hidden = !on; $('stick').hidden = !(isTouch && (on || !$('actions').hidden)); }
-document.querySelectorAll('#trSeg button').forEach(b => b.onclick = () => { if (!HG) return; HG.cfg.tr = +b.dataset.tr; HS.dirty = true; sfx.click(); });
 $('start').onclick = () => { audio(); hostStart(); };
+let lobbyEditorOn = false;
 function renderLobby() {
   if ($('lobbyPanel').hidden || !G) return;
   $('lpCode').textContent = code;
@@ -761,64 +1030,89 @@ function renderLobby() {
   if ($('lpPlayers').dataset.h !== ph) { $('lpPlayers').innerHTML = ph; $('lpPlayers').dataset.h = ph; }
   const host = amHost();
   $('lpHost').hidden = !host; $('lpWait').hidden = host;
-  document.querySelectorAll('#trSeg button').forEach(b => b.classList.toggle('on', +b.dataset.tr === (G.cfg ? G.cfg.tr : 1)));
+  if (host && !lobbyEditorOn) { lobbyEditorOn = true; setupEditor($('lpSetup'), HG.cfg, cfg => { HG.cfg = cfg; HG.map = cfg.map; setup = JSON.parse(JSON.stringify(cfg)); saveSetup(); HS.dirty = true; }); }
+  if (!host) { lobbyEditorOn = false; setHTML($('lpSetup'), G.cfg ? setupSummary(G.cfg) : ''); }
   $('start').disabled = ps.length < 4;
   $('lpHint').textContent = ps.length < 4 ? `Нужно минимум 4 игрока, сейчас ${ps.length}. Отправь друзьям ссылку и код ${code}.` : (Net.real ? '' : 'Локальный режим: игроки — это вкладки этого браузера.');
 }
 
+// ---------- 50-host.js ----------
 // ====================================================================
-//  HOST: authoritative rules. Everything public goes into G (indices, not
-//  peer ids, to stay small); secrets stay in HS on the host's machine.
+//  HOST: authoritative rules. Everything public goes into HG (published as
+//  the host's presence field `g`, using player indices to stay small);
+//  secrets stay in HS on the host's machine and reach each player sealed.
 // ====================================================================
 let HG = null;
 const HS = {};
 function resetHost() {
-  Object.assign(HS, { last: new Map(), pending: new Set(), kcd: new Map(), sabCd: 0, dirty: false, sendT: 0, tlShown: -1, blobs: new Map(),
-    roles: new Map(), orig: new Map(), inf: new Map(), done: new Map(), cards: new Map(), cardId: 0, psVer: 0, keys: new Map() });
+  Object.assign(HS, {
+    last: new Map(), pending: new Set(), blobs: new Map(), keys: new Map(),
+    team: new Map(), role: new Map(), orig: new Map(),          // peer -> 'crew'|'tr'|'jest', role id, starting role id
+    inf: new Map(), immune: new Set(), vac: new Map(), blocked: new Map(),
+    traps: new Map(), trapCd: new Map(), kcd: new Map(), sabCd: 0,
+    done: new Map(), cards: new Map(), cardId: 0, fxId: 0, psVer: 0,
+    dirty: false, sendT: 0, tlShown: -1,
+  });
 }
 resetHost();
 function hostPublish() { HS.dirty = false; setPres({ g: JSON.parse(JSON.stringify(HG)) }); }
 const hIdx = peer => HG.pl.indexOf(peer);
 const hAlive = peer => !(HG && HG.dd || []).includes(hIdx(peer));
+const hTeam = peer => HS.team.get(peer);
+const canCatch = peer => { const t = hTeam(peer); return (t === 'crew' || t === 'jest') && hAlive(peer) && !HS.inf.has(peer); };
+function defaultCfg() { return { tr: 1, map: 0, roles: ['det', 'med', 'eng', 'bomb'] }; }
+function lobbyState(cfg) { return { ph: 'lobby', code, pl: [], nm: [], cl: [], cfg: cfg || defaultCfg(), ep: 0, map: (cfg || defaultCfg()).map }; }
+
 function hostStart() {
   if (!amHost() || !HG) return;
   const ps = gamePeers().filter(p => p.presence.k || p.presence.bot);
   if (ps.length < 4) { toast('Нужно минимум 4 игрока'); return; }
+  const cfg = HG.cfg;
+  setMap(cfg.map);
   const pl = shuffle(ps.map(p => p.peer)).slice(0, 10);
-  const nTr = Math.min(HG.cfg.tr, pl.length >= 7 ? 2 : 1);
-  const traitors = shuffle(pl).slice(0, nTr);
+  const nTr = Math.min(cfg.tr, pl.length >= 7 ? 2 : 1);
   resetHost();
-  for (const p of pl) { HS.roles.set(p, traitors.includes(p) ? 'tr' : 'crew'); HS.orig.set(p, HS.roles.get(p)); HS.keys.set(p, (ps.find(x => x.peer === p).presence.k) || ''); }
-  for (const p of traitors) HS.kcd.set(p, 12);
+  const roles = assignRoles(pl, nTr, cfg.roles || []);
+  for (const p of pl) {
+    const r = roles.get(p);
+    HS.role.set(p, r); HS.orig.set(p, r); HS.team.set(p, teamOf(r));
+    HS.keys.set(p, ps.find(x => x.peer === p).presence.k || '');
+    if (r === 'med') HS.vac.set(p, 1);
+    if (teamOf(r) === 'tr') { HS.kcd.set(p, 12); HS.trapCd.set(p, 15); }
+  }
   HS.sabCd = 20;
-  HG = { ph: 'play', code, ep: Math.floor(Math.random() * 1e9), pl,
-    nm: pl.map(p => cleanName(ps.find(x => x.peer === p).presence.n)), cl: pl.map(p => ps.find(x => x.peer === p).presence.c | 0),
-    tk: pl.map(() => shuffle([...ST.keys()]).slice(0, TASKS_PER)), tot: 0, dn: 0, dd: [], cards: [], hints: [], ix: null,
-    tl: 0, mn: 0, sb: 0, em: [], cfg: HG.cfg, hk: myPub, ps: pl.map(() => ''), bots: botMode() ? 1 : 0 };
+  const info = p => ps.find(x => x.peer === p).presence;
+  HG = { ph: 'play', code, ep: Math.floor(Math.random() * 1e9), map: cfg.map | 0, pl,
+    nm: pl.map(p => cleanName(info(p).n)), cl: pl.map(p => info(p).c | 0),
+    tk: pl.map(() => shuffle([...ST.keys()]).slice(0, TASKS_PER)), tot: 0, dn: 0, dd: [], cards: [], hints: [], ix: null, sx: null,
+    tl: 0, mn: 0, sb: 0, em: [], cfg, hk: myPub, ps: pl.map(() => ''), bots: botMode() ? 1 : 0 };
   hostTasks();
   hostSealAll().then(() => { HS.dirty = true; hostPublish(); });
 }
-// re-seal every player's private status (role, mates, infection time)
+
+// Re-seal every player's private status: team, role, mates, infection
+// timer, ability charges, and what the Joker's team needs to know.
 async function hostSealAll() {
   if (!HG || !HG.pl) return;
-  HS.psVer++;
-  const v = HS.psVer, ep = HG.ep;
-  const trIdx = HG.pl.filter(p => HS.roles.get(p) === 'tr').map(hIdx);
+  const v = ++HS.psVer, ep = HG.ep;
+  const trIdx = HG.pl.filter(p => hTeam(p) === 'tr').map(hIdx);
+  const traps = [...HS.traps.values()].map(t => [Math.round(t.x), Math.round(t.y)]);
   await Promise.all(HG.pl.map(async (peer, i) => {
     const k = HS.keys.get(peer); if (!k) return;
-    const r = HS.roles.get(peer);
-    const st = { ep, r, m: r === 'tr' ? trIdx.filter(j => j !== i) : [], inf: Math.ceil(HS.inf.get(peer) || 0), v };
-    if (r === 'tr') st.x = [...HS.inf.keys()].map(hIdx);
-    const sealed = await seal(k, st, 90);
+    const r = hTeam(peer), st = { ep, v, r, s: HS.role.get(peer), m: r === 'tr' ? trIdx.filter(j => j !== i) : [], inf: Math.ceil(HS.inf.get(peer) || 0) };
+    if (HS.vac.has(peer)) st.u = HS.vac.get(peer);
+    if (r === 'tr') { st.x = [...HS.inf.keys()].map(hIdx); st.tp = traps; st.bl = HS.blocked.get(peer) || 0; }
+    const sealed = await seal(k, st, 110);
     if (HG && HG.ep === ep && HS.psVer === v) HG.ps[i] = sealed;
   }));
   HS.dirty = true;
 }
 function hostTasks() {
   let dn = 0, tot = 0;
-  HG.pl.forEach(p => { if (HS.roles.get(p) === 'crew') { tot += TASKS_PER; dn += HS.done.get(p) || 0; } });
+  HG.pl.forEach(p => { if (hTeam(p) === 'crew') { tot += TASKS_PER; dn += HS.done.get(p) || 0; } });
   if (dn !== HG.dn || tot !== HG.tot) { HG.dn = dn; HG.tot = tot; HS.dirty = true; }
 }
+
 function hostTick(dt) {
   if (!HG) return;
   const ps = gamePeers();
@@ -827,19 +1121,21 @@ function hostTick(dt) {
     if (JSON.stringify([pl, nm, cl]) !== JSON.stringify([HG.pl, HG.nm, HG.cl])) { HG.pl = pl; HG.nm = nm; HG.cl = cl; HS.dirty = true; }
   } else if (HG.ph === 'play' || HG.ph === 'meet' || HG.ph === 'eject') {
     const here = new Set(ps.map(p => p.peer));
-    HG.pl.forEach((peer, i) => { if (!here.has(peer) && !HG.dd.includes(i)) { HG.dd.push(i); HS.inf.delete(peer); HS.dirty = true; } });
+    HG.pl.forEach((peer, i) => { if (!here.has(peer) && !HG.dd.includes(i)) { HG.dd.push(i); HS.inf.delete(peer); HS.traps.delete(peer); HS.dirty = true; } });
     hostBlobs(ps);
   }
   if (HG.ph === 'play') {
-    for (const [p, v] of HS.kcd) if (v > 0) HS.kcd.set(p, v - dt);
+    for (const m of [HS.kcd, HS.trapCd]) for (const [p, v] of m) if (v > 0) m.set(p, v - dt);
     if (HS.sabCd > 0) HS.sabCd -= dt;
     if (HG.sb > 0) { HG.sb = Math.max(0, HG.sb - dt); if (Math.ceil(HG.sb) !== HS.tlShown) { HS.tlShown = Math.ceil(HG.sb); HS.dirty = true; } }
+    hostTraps();
     // infections run out: the agent quietly switches sides
     let turned = false;
     for (const [p, t] of HS.inf) {
       const nt = t - dt;
-      if (nt <= 0) { HS.inf.delete(p); HS.roles.set(p, 'tr'); turned = true; botEvent({ type: 'turn', peer: p }); }
-      else HS.inf.set(p, nt);
+      if (nt > 0) { HS.inf.set(p, nt); continue; }
+      HS.inf.delete(p); HS.team.set(p, 'tr'); HS.role.set(p, 'tr'); HS.kcd.set(p, 10); turned = true;
+      botEvent({ type: 'turn', peer: p });
     }
     if (turned) { hostTasks(); hostSealAll(); }
     hostWin();
@@ -852,10 +1148,21 @@ function hostTick(dt) {
     if (Object.keys(votes).length >= alive.length || HG.tl <= 0) hostTally(votes);
   } else if (HG.ph === 'eject') {
     HG.tl -= dt;
-    if (HG.tl <= 0) { HG.ph = 'play'; HG.tl = 0; for (const [p] of HS.kcd) HS.kcd.set(p, 15); HS.dirty = true; hostWin(); }
+    if (HG.tl <= 0) {
+      if (HG.rs && HG.rs.jest) return hostEnd('jest');
+      HG.ph = 'play'; HG.tl = 0; for (const [p] of HS.kcd) HS.kcd.set(p, 15); HS.dirty = true; hostWin();
+    }
   }
   HS.sendT -= dt;
   if (HS.dirty && HS.sendT <= 0) { HS.sendT = .1; hostPublish(); }
+}
+// a hidden gas trap goes off under the first agent who steps on it
+function hostTraps() {
+  for (const [owner, t] of HS.traps) {
+    if (!hAlive(owner)) { HS.traps.delete(owner); hostSealAll(); continue; }
+    const victim = HG.pl.find(p => canCatch(p) && dist(posOf(p) || { x: 1e9, y: 0 }, t) < TRAP_R);
+    if (victim) { HS.traps.delete(owner); hostInfect(owner, victim, true); }
+  }
 }
 function hostBlobs(ps) {
   for (const p of ps) {
@@ -868,49 +1175,72 @@ function hostBlobs(ps) {
   }
 }
 function posOf(peer) { const p = peersAll().find(x => x.peer === peer); return p && p.presence ? { x: +p.presence.x || 0, y: +p.presence.y || 0 } : null; }
-// one player's cumulative action record arrived; apply whatever is new
+
+// One player's cumulative action record arrived; apply whatever is new.
+// Counters only grow, so a missed update never loses an action.
 function hostAct(peer, o) {
   if (!HG || o.ep !== HG.ep) return;
-  const L = HS.last.get(peer) || { kn: 0, em: 0, sb: 0, fx: 0, pk: 0, an: 0, cu: 0 };
-  const i = hIdx(peer), alive = hAlive(peer), r = HS.roles.get(peer), pos = posOf(peer);
-  if (r === 'crew' && Array.isArray(o.t)) { HS.done.set(peer, new Set(o.t.filter(t => (HG.tk[i] || []).includes(t))).size); hostTasks(); }
-  if (HG.ph === 'play' && pos) {
-    if ((o.kn | 0) > L.kn && r === 'tr' && alive && (HS.kcd.get(peer) || 0) <= 0) hostInfect(peer, HG.pl[o.kt | 0], pos);
-    if ((o.em | 0) > L.em && alive && !HG.em.includes(i) && dist(pos, TABLE) <= TABLE.r + 90) { HG.em.push(i); hostMeeting(i); }
-    if ((o.sb | 0) > L.sb && r === 'tr' && alive && !HG.sb && HS.sabCd <= 0) { HG.sb = SAB_TIME; HS.sabCd = SAB_CD; HS.dirty = true; }
-    if ((o.fx | 0) > L.fx && HG.sb && alive && dist(pos, FIXPT) <= 130) { HG.sb = 0; HS.dirty = true; }
-    if ((o.pk | 0) > L.pk && alive && !HG.cards.some(c => c[3] === i)) {
+  const L = HS.last.get(peer) || {};
+  const fresh = k => (o[k] | 0) > (L[k] | 0);
+  const i = hIdx(peer), alive = hAlive(peer), team = hTeam(peer), role = HS.role.get(peer), pos = posOf(peer);
+  if (team === 'crew' && Array.isArray(o.t)) { HS.done.set(peer, new Set(o.t.filter(t => (HG.tk[i] || []).includes(t))).size); hostTasks(); }
+  if (HG.ph === 'play' && pos && alive) {
+    if (fresh('kn') && team === 'tr' && (HS.kcd.get(peer) || 0) <= 0) {
+      const tg = HG.pl[o.kt | 0], tp = tg && posOf(tg);
+      if (tp && dist(pos, tp) <= INF_RANGE + 30) hostInfect(peer, tg, false);
+    }
+    if (fresh('em') && !HG.em.includes(i) && dist(pos, TABLE) <= TABLE.r + 90) { HG.em.push(i); hostMeeting(i); }
+    if (fresh('sb') && team === 'tr' && !HG.sb && HS.sabCd <= 0) { HG.sb = SAB_TIME; HS.sabCd = SAB_CD; HS.dirty = true; }
+    if (fresh('fx') && HG.sb && dist(pos, FIXPT) <= 130) { HG.sb = 0; HS.dirty = true; }
+    if (fresh('rf') && HG.sb && role === 'eng') { HG.sb = 0; HS.dirty = true; }
+    if (fresh('pk') && !HG.cards.some(c => c[3] === i)) {
       const c = HG.cards.find(c => c[2] === (o.pc | 0) && c[3] < 0);
       if (c && dist(pos, { x: c[0], y: c[1] }) <= 80) { c[3] = i; HS.dirty = true; }
     }
-    if ((o.an | 0) > L.an && alive && dist(pos, LAB) <= 100) {
-      const k = HG.cards.findIndex(c => c[3] === i);
-      if (k >= 0) {
-        const card = HG.cards[k], culprit = HS.cards.get(card[2]); HG.cards.splice(k, 1);
-        if (culprit) {
-          const ci = hIdx(culprit);
-          const pool = HG.pl.map((p, j) => j).filter(j => j !== ci && j !== i && !HG.dd.includes(j));
-          const hint = shuffle([ci, ...shuffle(pool).slice(0, 2)]);
-          HG.hints.push(hint); if (HG.hints.length > 5) HG.hints.shift();
-          botEvent({ type: 'hint', hint });
-        }
-        HS.dirty = true;
+    if (fresh('an') && dist(pos, LAB) <= 100) hostAnalyse(peer, i, role);
+    if (fresh('cu') && HS.inf.has(peer) && dist(pos, ANTI) <= 100) { HS.inf.delete(peer); hostSealAll(); botEvent({ type: 'cure', peer }); }
+    if (fresh('vc') && role === 'med' && (HS.vac.get(peer) || 0) > 0) {
+      const tg = HG.pl[o.vt | 0], tp = tg && posOf(tg);
+      if (tp && hAlive(tg) && dist(pos, tp) <= VAC_RANGE + 20) {
+        HS.vac.set(peer, 0); HS.immune.add(tg); HG.sx = [Math.round(tp.x), Math.round(tp.y), ++HS.fxId, 'v']; hostSealAll();
       }
     }
-    if ((o.cu | 0) > L.cu && alive && HS.inf.has(peer) && dist(pos, ANTI) <= 100) { HS.inf.delete(peer); hostSealAll(); botEvent({ type: 'cure', peer }); }
+    if (fresh('tp') && role === 'bomb' && (HS.trapCd.get(peer) || 0) <= 0) {
+      HS.traps.set(peer, { x: pos.x, y: pos.y }); HS.trapCd.set(peer, TRAP_CD); hostSealAll();
+    }
   }
-  HS.last.set(peer, { kn: o.kn | 0, em: o.em | 0, sb: o.sb | 0, fx: o.fx | 0, pk: o.pk | 0, an: o.an | 0, cu: o.cu | 0 });
+  HS.last.set(peer, { ...o, t: undefined });
   hostWin();
 }
-function hostInfect(peer, tg, pos) {
-  if (!tg || HS.roles.get(tg) !== 'crew' || !hAlive(tg) || HS.inf.has(tg)) return;
-  const tp = posOf(tg); if (!tp || dist(pos, tp) > INF_RANGE + 30) return;
-  HS.inf.set(tg, INF_TIME); HS.kcd.set(peer, INF_CD);
+function hostAnalyse(peer, i, role) {
+  const k = HG.cards.findIndex(c => c[3] === i);
+  if (k < 0) return;
+  const card = HG.cards[k], culprit = HS.cards.get(card[2]); HG.cards.splice(k, 1);
+  if (culprit) {
+    const ci = hIdx(culprit);
+    const pool = HG.pl.map((p, j) => j).filter(j => j !== ci && j !== i && !HG.dd.includes(j));
+    const hint = shuffle([ci, ...shuffle(pool).slice(0, role === 'det' ? 1 : 2)]);
+    HG.hints.push(hint); if (HG.hints.length > 5) HG.hints.shift();
+    botEvent({ type: 'hint', hint });
+  }
+  HS.dirty = true;
+}
+function hostInfect(peer, tg, viaTrap) {
+  if (!tg || !canCatch(tg)) return;
+  const tp = posOf(tg); if (!tp) return;
+  if (!viaTrap) HS.kcd.set(peer, INF_CD);
+  if (HS.immune.has(tg)) {
+    // the vaccine absorbs it: a blue flash, no infection, no card
+    HS.immune.delete(tg); HS.blocked.set(peer, (HS.blocked.get(peer) || 0) + 1);
+    HG.sx = [Math.round(tp.x), Math.round(tp.y), ++HS.fxId, 's'];
+    hostSealAll(); return;
+  }
+  HS.inf.set(tg, INF_TIME);
   const id = ++HS.cardId; HS.cards.set(id, peer);
   HG.cards.push([Math.round(tp.x + rand(-14, 14)), Math.round(tp.y + rand(4, 14)), id, -1]);
   if (HG.cards.filter(c => c[3] < 0).length > 6) HG.cards.splice(HG.cards.findIndex(c => c[3] < 0), 1);
   HG.ix = [Math.round(tp.x), Math.round(tp.y), id];
-  botEvent({ type: 'infect', culprit: peer, victim: tg, x: tp.x, y: tp.y });
+  botEvent({ type: 'infect', culprit: peer, victim: tg, x: tp.x, y: tp.y, trap: viaTrap });
   hostSealAll();
 }
 function hostMeeting(by) { HG.ph = 'meet'; HG.mn++; HG.tl = MEET_TIME; HG.mt = { by }; HG.sb = 0; HG.rs = null; HS.dirty = true; botEvent({ type: 'meet' }); }
@@ -919,35 +1249,37 @@ function hostTally(votes) {
   for (const v of Object.values(votes)) { if (v === 'skip') sk++; else { const j = +v; if (j >= 0 && j < HG.pl.length) cnt[j] = (cnt[j] || 0) + 1; } }
   let top = -1, topN = sk, tie = false;
   for (const [j, n] of Object.entries(cnt)) { if (n > topN) { top = +j; topN = n; tie = false; } else if (n === topN) tie = true; }
-  const who = tie ? -1 : top;
+  const who = tie ? -1 : top, p = who >= 0 ? HG.pl[who] : null;
   let inf = false;
-  if (who >= 0) { const p = HG.pl[who]; inf = HS.inf.has(p); HS.inf.delete(p); if (!HG.dd.includes(who)) HG.dd.push(who); }
-  const leftTr = HG.pl.filter((p, j) => HS.roles.get(p) === 'tr' && !HG.dd.includes(j)).length;
-  HG.rs = { who, tr: who >= 0 ? HS.roles.get(HG.pl[who]) === 'tr' : false, cv: who >= 0 ? (HS.roles.get(HG.pl[who]) === 'tr' && HS.orig.get(HG.pl[who]) === 'crew') : false, inf, v: cnt, sk, left: leftTr, pend: HS.inf.size };
+  if (p) { inf = HS.inf.has(p); HS.inf.delete(p); HS.traps.delete(p); if (!HG.dd.includes(who)) HG.dd.push(who); }
+  const leftTr = HG.pl.filter((q, j) => hTeam(q) === 'tr' && !HG.dd.includes(j)).length;
+  HG.rs = { who, tr: p ? hTeam(p) === 'tr' : false, cv: p ? (hTeam(p) === 'tr' && teamOf(HS.orig.get(p)) !== 'tr') : false,
+    jest: p ? hTeam(p) === 'jest' : false, inf, v: cnt, sk, left: leftTr };
   HG.ph = 'eject'; HG.tl = 7; HS.dirty = true;
-  if (who >= 0) hostSealAll();
+  if (p) hostSealAll();
   botEvent({ type: 'arrest', who });
 }
 function hostWin() {
   if (!HG || HG.ph !== 'play') return;
   const alive = HG.pl.filter((p, i) => !HG.dd.includes(i));
-  const tr = alive.filter(p => HS.roles.get(p) === 'tr').length, crew = alive.length - tr;
-  let win = null;
-  if (tr === 0 && HS.inf.size === 0) win = 'crew';
-  else if (tr >= crew) win = 'tr';
-  else if (HG.tot > 0 && HG.dn >= HG.tot) win = 'crew';
-  if (win) {
-    HG.ph = 'end'; HG.win = win; HG.sb = 0; HG.ps = HG.pl.map(() => '');
-    HG.rv = HG.pl.map(p => HS.roles.get(p) === 'tr' ? (HS.orig.get(p) === 'tr' ? 't' : 'c') : (HS.inf.has(p) ? 'i' : ''));
-    HS.dirty = true;
-  }
+  const tr = alive.filter(p => hTeam(p) === 'tr').length, others = alive.length - tr;
+  if (tr === 0 && HS.inf.size === 0) hostEnd('crew');
+  else if (tr >= others) hostEnd('tr');
+  else if (HG.tot > 0 && HG.dn >= HG.tot) hostEnd('crew');
+}
+function hostEnd(win) {
+  HG.ph = 'end'; HG.win = win; HG.sb = 0; HG.ps = HG.pl.map(() => '');
+  // reveal: [starting role, final role, infected at the end]
+  HG.rv = HG.pl.map(p => [HS.orig.get(p), HS.role.get(p), HS.inf.has(p) ? 1 : 0]);
+  HS.dirty = true;
 }
 $('again').onclick = () => {
   if (!amHost()) return;
-  HG = { ph: 'lobby', code, pl: [], nm: [], cl: [], cfg: HG ? HG.cfg : { tr: 1 }, ep: 0 }; HS.dirty = true;
+  HG = lobbyState(HG ? HG.cfg : null); HS.dirty = true;
   if (botMode()) setTimeout(hostStart, 400);
 };
 
+// ---------- 60-bots.js ----------
 // ====================================================================
 //  BOTS — they act through the same host rules as people do
 // ====================================================================
@@ -976,7 +1308,7 @@ function botEvent(e) {
   const bs = bots();
   if (e.type === 'infect') {
     for (const b of bs) {
-      if (b.peer === e.culprit || HS.roles.get(b.peer) !== 'crew' || !hAlive(b.peer)) continue;
+      if (b.peer === e.culprit || hTeam(b.peer) !== 'crew' || !hAlive(b.peer)) continue;
       const vr = HG.sb > 0 ? VIS.dark + 40 : VIS.crew;
       if (dist(b, e) > vr) continue;
       // who stood next to the victim?
@@ -1004,7 +1336,7 @@ function botHear(peer, text) {
     HG.pl.forEach((p, j) => {
       if (p === b.peer || p === peer) return;
       const nm = (HG.nm[j] || '').toLowerCase(); if (nm.length < 2 || !low.includes(nm)) return;
-      if (HS.roles.get(b.peer) === 'crew') b.sus[p] = (b.sus[p] || 0) + .2;
+      if (hTeam(b.peer) === 'crew') b.sus[p] = (b.sus[p] || 0) + .2;
     });
     if (low.includes(b.name.toLowerCase()) && /(он|она|это|подозр|видел|заразил|агент)/.test(low)) b.accused = (b.accused || 0) + 1;
   }
@@ -1017,16 +1349,17 @@ function botTopSuspect(b) {
 function botPlanMeeting(b) {
   b.path = []; b.goal = null; b.wait = 0; b.voted = false; b.chat = [];
   if (!hAlive(b.peer)) return;
-  const tr = HS.roles.get(b.peer) === 'tr', top = botTopSuspect(b), room = roomAt(b.x, b.y);
+  const tr = hTeam(b.peer) === 'tr', jest = hTeam(b.peer) === 'jest', top = botTopSuspect(b), room = roomAt(b.x, b.y);
   const nm = p => HG.nm[hIdx(p)];
   const lines = [];
   if (!tr && b.witness && hAlive(b.witness)) lines.push(`Я видел, как ${nm(b.witness)} заразил агента в зоне «${b.witRoom}»!`);
   else if (!tr && top.peer && top.s >= .6) lines.push(pick([`По уликам больше всего подозреваю ${nm(top.peer)}.`, `${nm(top.peer)} есть почти во всех уликах.`]));
   else if (tr && Math.random() < .55) {
-    const crew = HG.pl.filter(p => p !== b.peer && hAlive(p) && HS.roles.get(p) === 'crew');
+    const crew = HG.pl.filter(p => p !== b.peer && hAlive(p) && hTeam(p) === 'crew');
     if (crew.length) { const c = pick(crew), cp = posOf(c) || { x: 0, y: 0 }; lines.push(pick([`Мне кажется, ${nm(c)} странно себя ведёт.`, `${nm(c)} долго стоял без дела в зоне «${roomAt(cp.x, cp.y)}».`])); }
   }
-  lines.push(pick([`Я делал задания в зоне «${room}».`, 'Ничего подозрительного не видел.', 'Кто-нибудь находил карты Джокера?', 'Давайте не спешить с арестом.', `Был в зоне «${room}», там было тихо.`, 'Улик мало, может, пропустим?']));
+  if (jest) lines.push(pick(['А может, это я? 😏', 'Арестуйте меня, если осмелитесь!', 'Я весь день носил улики. Совпадение?', 'Голосуйте за меня, мне не страшно.']));
+  else lines.push(pick([`Я делал задания в зоне «${room}».`, 'Ничего подозрительного не видел.', 'Кто-нибудь находил карты Джокера?', 'Давайте не спешить с арестом.', `Был в зоне «${room}», там было тихо.`, 'Улик мало, может, пропустим?']));
   let t = rand(2, 6);
   for (const l of lines) { b.chat.push({ at: t, text: l }); t += rand(3, 9); }
   b.voteAt = rand(10, 30);
@@ -1038,17 +1371,20 @@ function botMeetingTick(b, dt) {
   if (b.accused && !b.defended) { b.defended = true; botSay(b, pick([`Это не я! Я был в зоне «${roomAt(b.x, b.y)}».`, 'Почему сразу я? У меня нет улики.', 'Я чист, проверьте улики.'])); }
   if (el < b.voteAt && HG.tl > 6) return;
   b.voted = true; b.accused = 0; b.defended = false;
-  const tr = HS.roles.get(b.peer) === 'tr';
+  const tr = hTeam(b.peer) === 'tr';
   let target = 'skip';
-  if (!tr) {
+  if (hTeam(b.peer) === 'jest') {
+    const others = HG.pl.map((p, j) => j).filter(j => !HG.dd.includes(j) && HG.pl[j] !== b.peer);
+    if (Math.random() < .6 && others.length) target = String(pick(others));
+  } else if (!tr) {
     const top = botTopSuspect(b);
     if (top.peer && (top.s >= .55 || (top.s >= .3 && Math.random() < .35))) target = String(hIdx(top.peer));
   } else {
     // follow the crowd onto a non-teammate, or pick someone at random
     const tally = {}; for (const p of gamePeers()) { const v = p.presence.v; if (typeof v === 'string' && v.startsWith(HG.mn + ':')) { const x = v.split(':')[1]; tally[x] = (tally[x] || 0) + 1; } }
-    const opts = Object.entries(tally).filter(([x]) => x !== 'skip' && HS.roles.get(HG.pl[+x]) !== 'tr').sort((a, c) => c[1] - a[1]);
+    const opts = Object.entries(tally).filter(([x]) => x !== 'skip' && hTeam(HG.pl[+x]) !== 'tr').sort((a, c) => c[1] - a[1]);
     if (opts.length) target = opts[0][0];
-    else if (Math.random() < .4) { const crew = HG.pl.map((p, j) => j).filter(j => !HG.dd.includes(j) && HS.roles.get(HG.pl[j]) === 'crew'); if (crew.length) target = String(pick(crew)); }
+    else if (Math.random() < .4) { const crew = HG.pl.map((p, j) => j).filter(j => !HG.dd.includes(j) && hTeam(HG.pl[j]) === 'crew'); if (crew.length) target = String(pick(crew)); }
   }
   botPub(b, { v: HG.mn + ':' + target });
 }
@@ -1057,18 +1393,32 @@ function botGo(b, x, y, goal) {
   if (!b.path.length) b.path = [{ x, y }];
 }
 function botThink(b) {
-  const peer = b.peer, i = hIdx(peer), r = HS.roles.get(peer), alive = hAlive(peer);
-  b.blob = b.blob && b.blob.ep === HG.ep ? b.blob : { ep: HG.ep, t: [], kn: 0, kt: 0, em: 0, sb: 0, fx: 0, pk: 0, pc: 0, an: 0, cu: 0 };
+  const peer = b.peer, i = hIdx(peer), r = hTeam(peer), alive = hAlive(peer);
+  b.blob = b.blob && b.blob.ep === HG.ep ? b.blob : { ep: HG.ep, t: [], kn: 0, kt: 0, em: 0, sb: 0, fx: 0, pk: 0, pc: 0, an: 0, cu: 0, vc: 0, vt: 0, tp: 0, rf: 0 };
   const carrying = HG.cards.some(c => c[3] === i);
   const vr = r === 'tr' ? VIS.tr : HG.sb > 0 ? VIS.dark + 40 : VIS.crew;
+  const spec = HS.role.get(peer), far = { x: 1e9, y: 0 };
+  const watched = (pt, rad) => HG.pl.some(q => q !== peer && hAlive(q) && hTeam(q) !== 'tr' && dist(posOf(q) || far, pt) < rad);
+  // special abilities
+  if (alive && spec === 'eng' && HG.sb > 0 && Math.random() < .3) { b.blob.rf++; botAct(b); }
+  if (alive && spec === 'med' && (HS.vac.get(peer) || 0) > 0 && Math.random() < .06) {
+    const near = HG.pl.filter(p => hAlive(p) && hTeam(p) !== 'tr' && dist(posOf(p) || far, b) <= VAC_RANGE);
+    if (near.length) { b.blob.vc++; b.blob.vt = hIdx(pick(near)); botAct(b); }
+  }
+  if (alive && spec === 'bomb' && (HS.trapCd.get(peer) || 0) <= 0 && !HS.traps.has(peer) && roomAt(b.x, b.y) !== 'Коридор' && !watched(b, 260) && Math.random() < .25) { b.blob.tp++; botAct(b); }
+  if (alive && r === 'jest') {
+    // the Jester hoards evidence and loiters where it looks bad
+    const card = HG.cards.find(c => c[3] < 0 && dist(b, { x: c[0], y: c[1] }) < vr + 40);
+    if (card && !carrying && !b.goal) { botGo(b, card[0], card[1], { k: 'pick', id: card[2] }); return; }
+  }
   if (r === 'tr' && alive) {
     // hunt: someone isolated, nobody else watching
     if ((HS.kcd.get(peer) || 0) <= 0) {
       let best = null, bd = 520;
       for (const p of HG.pl) {
-        if (p === peer || HS.roles.get(p) !== 'crew' || !hAlive(p) || HS.inf.has(p)) continue;
+        if (p === peer || !canCatch(p)) continue;
         const tp = posOf(p); if (!tp) continue; const d = dist(b, tp); if (d > bd) continue;
-        const watchers = HG.pl.filter(q => q !== p && q !== peer && hAlive(q) && HS.roles.get(q) !== 'tr' && dist(posOf(q) || { x: 1e9, y: 0 }, tp) < 260).length;
+        const watchers = HG.pl.filter(q => q !== p && q !== peer && hAlive(q) && hTeam(q) !== 'tr' && dist(posOf(q) || { x: 1e9, y: 0 }, tp) < 260).length;
         if (watchers === 0) { bd = d; best = p; }
       }
       if (best) {
@@ -1080,7 +1430,7 @@ function botThink(b) {
     if (HS.sabCd <= 0 && !HG.sb && Math.random() < .05) { b.blob.sb++; botAct(b); }
     // hide evidence nobody is watching
     const card = HG.cards.find(c => c[3] < 0 && dist(b, { x: c[0], y: c[1] }) < 220);
-    if (card && !carrying && Math.random() < .5 && !HG.pl.some(q => q !== peer && hAlive(q) && HS.roles.get(q) !== 'tr' && dist(posOf(q) || { x: 1e9, y: 0 }, b) < 250)) { botGo(b, card[0], card[1], { k: 'pick', id: card[2] }); return; }
+    if (card && !carrying && Math.random() < .5 && !HG.pl.some(q => q !== peer && hAlive(q) && hTeam(q) !== 'tr' && dist(posOf(q) || { x: 1e9, y: 0 }, b) < 250)) { botGo(b, card[0], card[1], { k: 'pick', id: card[2] }); return; }
   }
   if (b.goal && b.path.length) return;
   if (!alive) {
@@ -1099,13 +1449,16 @@ function botThink(b) {
   }
   // tasks (real for crew, pretend for the Joker's agents)
   const left = (HG.tk[i] || []).filter(t => !b.blob.t.includes(t));
+  // people dawdle between jobs; so do bots, which gives the detective game time to unfold
+  if (left.length && Math.random() < .35 && !b.idled) { b.idled = true; const room = pick(ROOMS); botGo(b, rand(room.x + 40, room.x + room.w - 40), rand(room.y + 50, room.y + room.h - 40), { k: 'wander' }); return; }
+  b.idled = false;
   if (left.length) { const t = r === 'tr' ? pick(HG.tk[i]) : left[0]; botGo(b, ST[t].x, ST[t].y + 4, { k: 'task', t }); return; }
   const room = pick(ROOMS); botGo(b, rand(room.x + 40, room.x + room.w - 40), rand(room.y + 50, room.y + room.h - 40), { k: 'wander' });
 }
 function botArrive(b) {
   const g = b.goal; if (!g) return;
   const i = hIdx(b.peer);
-  if (g.k === 'task') { b.wait = rand(4.5, 8); b.after = () => { if (HS.roles.get(b.peer) === 'crew' && !b.blob.t.includes(g.t)) { b.blob.t.push(g.t); botAct(b); } }; }
+  if (g.k === 'task') { b.wait = rand(7, 11); b.after = () => { if (hTeam(b.peer) === 'crew' && !b.blob.t.includes(g.t)) { b.blob.t.push(g.t); botAct(b); } }; }
   else if (g.k === 'cure') { b.wait = 4; b.after = () => { b.blob.cu++; botAct(b); }; }
   else if (g.k === 'fix') { b.wait = 2.5; b.after = () => { b.blob.fx++; botAct(b); }; }
   else if (g.k === 'em') { b.wait = .4; b.after = () => { b.blob.em++; botAct(b); b.witness = null; }; }
@@ -1146,14 +1499,20 @@ function botsTick(dt) {
 }
 let prevBotPh = null;
 
+
+// ---------- 70-client.js ----------
 // ====================================================================
 //  CLIENT: follow the host's state
 // ====================================================================
+const zone = p => `«${roomAt(p.x, p.y)}»`;
+const isCrewSide = () => role === 'crew' || role === 'jest';
+
 async function onState(g) {
   const old = prevG; prevG = g; G = g;
+  if (typeof g.map === 'number' && g.map !== mapIndex) { setMap(g.map); if (g.ph === 'lobby') { const p = spawnPos(Math.floor(Math.random() * 8), 8); me.x = p.x; me.y = p.y; } }
   if (!old || old.ph !== g.ph || old.ep !== g.ep) {
     if (g.ph === 'lobby') {
-      role = null; myInf = 0; statusStr = ''; $('endScr').hidden = true; $('meet').hidden = true; showHud(false); showLobbyUI(!botMode()); closeTask();
+      role = null; spec = null; myInf = 0; statusStr = ''; $('endScr').hidden = true; $('meet').hidden = true; showHud(false); showLobbyUI(!botMode()); closeTask();
       setPres({ v: null, b: null });
     }
     if (g.ph === 'play' && (!old || old.ep !== g.ep)) beginRound(g);
@@ -1171,8 +1530,12 @@ async function onState(g) {
       const p = { x: g.ix[0], y: g.ix[1] };
       if (iAmOut() || dist(me, p) < visionR() + 30) { fx.push({ x: p.x, y: p.y, t: 0, k: 'inf' }); sfx.infect(); }
     }
+    if (g.sx && (!old.sx || old.sx[2] !== g.sx[2])) {
+      const p = { x: g.sx[0], y: g.sx[1] };
+      if (iAmOut() || dist(me, p) < visionR() + 30) { fx.push({ x: p.x, y: p.y, t: 0, k: g.sx[3] === 'v' ? 'vac' : 'shield' }); sfx.shield(); }
+    }
     if ((g.hints || []).length > (old.hints || []).length) { toast('🃏 Улика проанализирована: проверь досье', '#5dff8a'); sfx.clue(); }
-    if ((g.sb || 0) > 0 && !(old.sb > 0)) { toast(role === 'tr' ? 'Свет выключен. Действуй!' : 'Агент Джокера вырубил свет! Почини щиток ⚡ в генераторной.', '#ffd21f'); tone(200, .5, 'sawtooth', .05, -120); }
+    if ((g.sb || 0) > 0 && !(old.sb > 0)) { toast(role === 'tr' ? 'Свет выключен. Действуй!' : `Агент Джокера вырубил свет! Почини щиток ⚡ в зоне ${zone(FIXPT)}.`, '#ffd21f'); tone(200, .5, 'sawtooth', .05, -120); }
     if (!(g.sb > 0) && old.sb > 0) toast('Свет снова есть', '#5dff8a');
   }
   if (g.ph === 'meet') renderMeeting();
@@ -1182,11 +1545,12 @@ async function readStatus(g, s) {
   try {
     const st = await unseal(g.hk, s);
     if (st.ep !== g.ep) return;
-    const was = role, wasInf = myInf > 0;
-    role = st.r; mates = st.m || []; myInf = st.inf || 0; infList = st.x || [];
-    if (was === 'crew' && role === 'tr') { splash('ТЫ ОБРАТИЛСЯ', 'Антидот не успел. Теперь ты <b style="color:#b46cff">агент Джокера</b>: заражай агентов и не выдай себя. Твои задания больше не считаются.', '#b46cff', 5500); sfx.laugh(); closeTask(); }
-    else if (!wasInf && myInf > 0 && role === 'crew') { splash('ТЫ ЗАРАЖЁН', `У тебя ${myInf} секунд. Беги в <b>медблок</b> и прими антидот, иначе перейдёшь на сторону Джокера.`, '#5dff8a', 4500); sfx.infect(); }
-    else if (wasInf && myInf === 0 && role === 'crew') { toast('Антидот сработал. Ты здоров!', '#5dff8a'); sfx.win(); }
+    const was = role, wasInf = myInf > 0, wasBlocked = blockedSeen;
+    role = st.r; spec = st.s || st.r; mates = st.m || []; myInf = st.inf || 0; infList = st.x || []; teamTraps = st.tp || []; myUses = st.u | 0; blockedSeen = st.bl | 0;
+    if (was && was !== 'tr' && role === 'tr') { splash('ТЫ ОБРАТИЛСЯ', 'Антидот не успел. Теперь ты <b style="color:#b46cff">агент Джокера</b>: заражай агентов и не выдай себя. Твои задания больше не считаются.', '#b46cff', 5500); sfx.laugh(); closeTask(); }
+    else if (!wasInf && myInf > 0) { splash('ТЫ ЗАРАЖЁН', `У тебя ${myInf} секунд. Беги к антидоту в зоне <b>${esc(zone(ANTI))}</b>, иначе перейдёшь на сторону Джокера.`, '#5dff8a', 4500); sfx.infect(); }
+    else if (wasInf && myInf === 0 && role !== 'tr') { toast('Антидот сработал. Ты здоров!', '#5dff8a'); sfx.win(); }
+    if (role === 'tr' && blockedSeen > wasBlocked && wasBlocked >= 0 && was === 'tr') toast('Не вышло: агент был привит вакциной', '#5aa8ff');
     renderHud();
   } catch (e) { console.warn('status', e); }
 }
@@ -1194,20 +1558,20 @@ function beginRound(g) {
   const mi = meIdx();
   $('endScr').hidden = true; showLobbyUI(false); closeTask();
   myTasks = mi >= 0 ? (g.tk[mi] || []).slice() : []; doneTasks = [];
-  blob = { ep: g.ep, t: [], kn: 0, kt: 0, em: 0, sb: 0, fx: 0, pk: 0, pc: 0, an: 0, cu: 0 };
-  infCdLocal = 12; sabCdLocal = 20; chatSeq = 0; seenChat.clear(); myVoteMn = -1; myInf = 0;
-  if (mi < 0) { role = 'spec'; showHud(true); toast('Игра уже идёт. Ты смотришь как зритель.'); return; }
-  role = null; respawn(g); showHud(true);
-  // wait for the private status, then greet with the role
+  blob = { ep: g.ep, t: [], kn: 0, kt: 0, em: 0, sb: 0, fx: 0, pk: 0, pc: 0, an: 0, cu: 0, vc: 0, vt: 0, tp: 0, rf: 0 };
+  infCdLocal = 12; sabCdLocal = 20; abilCd = 15; chatSeq = 0; seenChat.clear(); myVoteMn = -1; myInf = 0; teamTraps = []; blockedSeen = 0;
+  if (mi < 0) { role = 'spec'; spec = 'spec'; showHud(true); toast('Игра уже идёт. Ты смотришь как зритель.'); return; }
+  role = null; spec = null; respawn(g); showHud(true);
+  // wait for the private status, then greet with the role card
   const greet = () => {
     if (!G || G.ep !== g.ep) return;
     if (!role) return setTimeout(greet, 150);
-    if (role === 'tr') {
-      const m = mates.length ? `Напарник: <b>${mates.map(j => esc(nameI(j))).join(', ')}</b>.` : 'Ты действуешь один.';
-      splash('ТЫ — АГЕНТ ДЖОКЕРА', `Заражай агентов (Q): через ${INF_TIME} секунд они перейдут к тебе, если не найдут антидот. Не попадайся со своими картами. ${m}`, '#b46cff', 6000); sfx.laugh();
-    } else {
-      splash('ТЫ — БЭТ-АГЕНТ', `Выполняй задания, подбирай карты Джокера и анализируй их в Бэт-компьютере. Среди ${g.pl.length} агентов прячется предатель.`, '#5aa8ff', 5000); sfx.win();
-    }
+    const R0 = ROLES[spec] || ROLES.crew;
+    let extra = '';
+    if (role === 'tr') extra = mates.length ? ` Напарник: <b>${mates.map(j => esc(nameI(j))).join(', ')}</b>.` : ' Ты действуешь один.';
+    if (role === 'crew') extra = ` Среди ${g.pl.length} агентов прячется предатель.`;
+    splash(`${R0.icon} ${R0.name.toUpperCase()}`, esc(R0.desc).replace(/&lt;b&gt;|&lt;\/b&gt;/g, '') + extra, R0.color, 6000);
+    role === 'tr' ? sfx.laugh() : sfx.win();
     sendBlob();
   };
   greet();
@@ -1216,7 +1580,7 @@ function respawn(g) { const i = Math.max(0, meIdx()); const p = spawnPos(i, g.pl
 async function sendBlob() {
   if (!G || !G.hk || !blob || role === 'spec') return;
   if (botMode()) { hostAct(myPeer(), blob); return; }
-  try { setPres({ b: await seal(G.hk, blob, 170) }); } catch (e) { console.warn('blob', e); }
+  try { setPres({ b: await seal(G.hk, blob, 190) }); } catch (e) { console.warn('blob', e); }
 }
 
 // ====================================================================
@@ -1225,11 +1589,13 @@ async function sendBlob() {
 function setColl(panel, tog, c) { panel.classList.toggle('coll', c); tog.setAttribute('aria-expanded', String(!c)); }
 $('taskTog').onclick = () => setColl($('taskPanel'), $('taskTog'), !$('taskPanel').classList.contains('coll'));
 $('dosTog').onclick = () => setColl($('dosPanel'), $('dosTog'), !$('dosPanel').classList.contains('coll'));
+$('roleBadge').onclick = () => { const c = $('roleCard'); c.hidden = !c.hidden; };
+$('roleCard').onclick = () => { $('roleCard').hidden = true; };
 function showHud(on) {
   if (on && $('hudTL').hidden) { const small = innerWidth < 700; setColl($('taskPanel'), $('taskTog'), small); setColl($('dosPanel'), $('dosTog'), small); }
-  $('hudTL').hidden = !on; $('hudTR').hidden = !on; $('actions').hidden = !on;
+  $('hudTL').hidden = !on; $('hudTR').hidden = !on; $('actions').hidden = !on; $('mapBtn').hidden = !on;
   $('stick').hidden = !(isTouch && (on || !$('lobbyPanel').hidden));
-  if (!on) $('infBanner').hidden = true;
+  if (!on) { $('infBanner').hidden = true; $('roleCard').hidden = true; }
 }
 function pnHTML(j) { return `<span class="pn ${arrested(j) ? 'arr' : ''}"><i style="background:${COLORS[colorI(j)][1]}"></i>${esc(nameI(j))}</span>`; }
 function dossierHTML() {
@@ -1239,35 +1605,39 @@ function dossierHTML() {
   if (carriers.length) h += `<div class="h"><span style="color:#9aa3c0">Несут улику:</span>${carriers.map(pnHTML).join('')}</div>`;
   return h;
 }
+function setHTML(el, html) { if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; } }
 function renderHud() {
   if (!G || G.ph === 'lobby' || $('hudTL').hidden) return;
   const pct = G.tot ? Math.min(100, Math.round(G.dn / G.tot * 100)) : 0;
   $('taskBar').style.width = pct + '%';
-  const items = myTasks.map(i => `<li class="${role === 'tr' ? 'fake' : doneTasks.includes(i) ? 'done' : ''}">${esc(ROOMS[ST[i].room].name)}: ${esc(ST[i].n)}</li>`);
+  const fake = role === 'tr' || role === 'jest';
+  const items = myTasks.map(i => `<li class="${fake ? 'fake' : doneTasks.includes(i) ? 'done' : ''}">${esc(ROOMS[ST[i].room].name)}: ${esc(ST[i].n)}</li>`);
   if (role === 'tr') items.unshift('<li style="color:var(--joker)">Для отвода глаз: эти задания не считаются.</li>');
-  if (G.sb > 0 && role === 'crew') items.unshift(`<li class="urgent" style="color:var(--gold)">⚡ Почини свет в генераторной (${Math.ceil(G.sb)} с)</li>`);
-  if (G.cards && G.cards.some(c => c[3] === meIdx())) items.unshift('<li class="urgent" style="color:var(--green)">🃏 Отнеси улику в Бэт-компьютер</li>');
-  const cnt = role === 'tr' ? 'для вида' : `${myTasks.filter(i => doneTasks.includes(i)).length}/${myTasks.length}`;
+  if (role === 'jest') items.unshift('<li style="color:#ffb02a">Твои задания не считаются. Делай вид, что работаешь.</li>');
+  if (G.sb > 0 && role !== 'tr') items.unshift(`<li class="urgent" style="color:var(--gold)">⚡ Почини свет: ${esc(zone(FIXPT))} (${Math.ceil(G.sb)} с)</li>`);
+  if (G.cards && G.cards.some(c => c[3] === meIdx())) items.unshift(`<li class="urgent" style="color:var(--green)">🃏 Отнеси улику на анализ: ${esc(zone(LAB))}</li>`);
+  const cnt = fake ? 'для вида' : `${myTasks.filter(i => doneTasks.includes(i)).length}/${myTasks.length}`;
   if ($('taskCnt').textContent !== cnt) $('taskCnt').textContent = cnt;
   const dc = String(((G && G.hints) || []).length || ''); if ($('dosCnt').textContent !== dc) $('dosCnt').textContent = dc;
-  const html = items.join('');
-  if ($('taskList').innerHTML !== html) $('taskList').innerHTML = html;
-  const dh = dossierHTML(); $('dosPanel').hidden = !dh; if ($('dossier').dataset.h !== dh) { $('dossier').innerHTML = dh; $('dossier').dataset.h = dh; }
-  const out = arrested(meIdx()), badge = $('roleBadge');
-  if (role === 'spec') { badge.className = 'role ghost'; badge.textContent = 'Зритель'; }
-  else if (out) { badge.className = 'role ghost'; badge.textContent = role === 'tr' ? '🔒 В Аркхэме (агент Джокера)' : '🔒 В Аркхэме'; }
-  else if (role === 'tr') { badge.className = 'role tr'; badge.textContent = '🃏 Агент Джокера'; }
-  else if (role === 'crew') { badge.className = 'role crew'; badge.textContent = '🦇 Бэт-агент'; }
-  else { badge.className = 'role ghost'; badge.textContent = 'Получаю роль…'; }
-  $('codeBadge').textContent = botMode() ? 'Игра с ботами' : 'Игра ' + code + (Net.real ? '' : ' · локально');
+  setHTML($('taskList'), items.join(''));
+  const dh = dossierHTML(); $('dosPanel').hidden = !dh; setHTML($('dossier'), dh);
+  const out = arrested(meIdx()), badge = $('roleBadge'), R0 = ROLES[spec];
+  let cls = 'ghost', txt = 'Получаю роль…';
+  if (role === 'spec') txt = 'Зритель';
+  else if (out) txt = `🔒 В Аркхэме${R0 ? ' · ' + R0.name : ''}`;
+  else if (R0) { cls = role === 'tr' ? 'tr' : role === 'jest' ? 'jest' : 'crew'; txt = `${R0.icon} ${R0.name}`; }
+  badge.className = 'role ' + cls; if (badge.textContent !== txt) badge.textContent = txt;
+  if (R0) setHTML($('roleCard'), `<b style="color:${R0.color}">${R0.icon} ${esc(R0.name)}</b><p>${esc(R0.desc)}</p>${spec === 'med' ? `<p class="muted">Вакцин осталось: ${myUses}</p>` : ''}<p class="muted">Нажми, чтобы закрыть</p>`);
+  $('codeBadge').textContent = `${MAP.name} · ${botMode() ? 'с ботами' : 'игра ' + code + (Net.real ? '' : ' · локально')}`;
   $('aKill').hidden = role !== 'tr'; $('aSab').hidden = role !== 'tr';
+  const ab = R0 && R0.ability; $('aAbil').hidden = !ab || out;
 }
 function myCard() { return G && G.cards ? G.cards.find(c => c[3] === meIdx()) : null; }
 function useTarget() {
   if (!G || G.ph !== 'play' || role === 'spec' || !role) return null;
   const out = arrested(meIdx());
   if (!out) {
-    if (G.sb > 0 && role === 'crew' && dist(me, FIXPT) < 85) return { k: 'fix', t: 'Починить свет' };
+    if (G.sb > 0 && role !== 'tr' && dist(me, FIXPT) < 85) return { k: 'fix', t: 'Починить свет' };
     if (dist(me, ANTI) < 75) return { k: 'cure', t: 'Принять антидот' };
     if (myCard() && dist(me, LAB) < 85) return { k: 'an', t: 'Анализ улики' };
     if (!myCard()) { const c = (G.cards || []).find(c => c[3] < 0 && dist(me, { x: c[0], y: c[1] }) < 60); if (c) return { k: 'pk', id: c[2], t: 'Подобрать улику' }; }
@@ -1278,15 +1648,29 @@ function useTarget() {
   if (!out && dist(me, TABLE) < TABLE.r + 60 && !(G.em || []).includes(meIdx())) return { k: 'em', t: 'Зажечь бэт-сигнал' };
   return null;
 }
+function nearestOther(range, ok) {
+  let best = null, bd = range;
+  for (const [peer, o] of others) { const j = idxOf(peer); if (j < 0 || arrested(j) || !ok(j)) continue; const d = dist(me, o); if (d < bd) { bd = d; best = j; } }
+  return best;
+}
 function killTarget() {
   if (!G || G.ph !== 'play' || role !== 'tr' || arrested(meIdx())) return null;
-  let best = null, bd = INF_RANGE;
-  for (const [peer, o] of others) { const j = idxOf(peer); if (j < 0 || arrested(j) || mates.includes(j) || infList.includes(j)) continue; const d = dist(me, o); if (d < bd) { bd = d; best = j; } }
-  return best;
+  return nearestOther(INF_RANGE, j => !mates.includes(j) && !infList.includes(j));
+}
+// what the special-ability button would do right now
+function abilityState() {
+  const R0 = ROLES[spec]; if (!R0 || !R0.ability || !G || G.ph !== 'play' || arrested(meIdx())) return null;
+  if (R0.ability === 'vac') {
+    const t = nearestOther(VAC_RANGE, () => true);
+    return { ic: '💉', label: myUses ? (t !== null ? 'Привить' : 'Привить себя') : 'Вакцина', ok: myUses > 0, target: t === null ? meIdx() : t, cd: 0 };
+  }
+  if (R0.ability === 'rfix') return { ic: '🔧', label: 'Свет', ok: G.sb > 0, cd: 0 };
+  if (R0.ability === 'trap') return { ic: '💣', label: 'Ловушка', ok: abilCd <= 0, cd: abilCd };
+  return null;
 }
 function updateButtons() {
   if ($('actions').hidden) return;
-  const u = useTarget(), k = killTarget();
+  const u = useTarget(), k = killTarget(), a = abilityState();
   $('aUse').classList.toggle('on', !!u); $('aUse').disabled = !u;
   $('aUse').querySelector('.ic').textContent = u ? ({ em: '🦇', fix: '⚡', cure: '💉', an: '🔬', pk: '🃏', task: '🛠' })[u.k] : '✋';
   const ut = u ? ({ em: 'Бэт-сигнал', fix: 'Свет', cure: 'Антидот', an: 'Анализ', pk: 'Улика', task: 'Задание' })[u.k] : 'Действие'; if ($('aUseT').textContent !== ut) $('aUseT').textContent = ut;
@@ -1294,6 +1678,10 @@ function updateButtons() {
     setCd($('aKill'), infCdLocal); $('aKill').classList.toggle('on', k !== null && infCdLocal <= 0); $('aKill').disabled = k === null || infCdLocal > 0;
     const sabOk = G && G.ph === 'play' && !(G.sb > 0) && sabCdLocal <= 0 && !arrested(meIdx());
     setCd($('aSab'), sabCdLocal); $('aSab').disabled = !sabOk; $('aSab').classList.toggle('on', sabOk);
+  }
+  if (a) {
+    const b = $('aAbil'); b.querySelector('.ic').textContent = a.ic; if ($('aAbilT').textContent !== a.label) $('aAbilT').textContent = a.label;
+    setCd(b, a.cd); b.disabled = !a.ok; b.classList.toggle('on', a.ok);
   }
 }
 function setCd(btn, v) {
@@ -1308,15 +1696,24 @@ function doUse() {
   else if (u.k === 'fix') openTask('fix');
   else if (u.k === 'cure') openTask('cure');
   else if (u.k === 'an') openTask('an');
-  else if (u.k === 'pk') { blob.pk++; blob.pc = u.id; sendBlob(); sfx.card(); toast('Улика у тебя. Отнеси её в Бэт-компьютер', '#5dff8a'); }
+  else if (u.k === 'pk') { blob.pk++; blob.pc = u.id; sendBlob(); sfx.card(); toast(`Улика у тебя. Отнеси её на анализ: ${zone(LAB)}`, '#5dff8a'); }
 }
 function doKill() {
   const k = killTarget(); if (k === null || infCdLocal > 0) return; audio();
   blob.kn++; blob.kt = k; sendBlob(); infCdLocal = INF_CD;
 }
 function doSab() { if (role !== 'tr' || sabCdLocal > 0 || !G || G.sb > 0 || arrested(meIdx())) return; audio(); blob.sb++; sendBlob(); sabCdLocal = SAB_CD; }
-$('aUse').onclick = doUse; $('aKill').onclick = doKill; $('aSab').onclick = doSab;
+function doAbility() {
+  const a = abilityState(); if (!a || !a.ok) return; audio();
+  const ab = ROLES[spec].ability;
+  if (ab === 'vac') { blob.vc++; blob.vt = a.target; myUses = 0; toast(a.target === meIdx() ? 'Ты привит. Следующее заражение тебя не возьмёт' : `Привит: ${nameI(a.target)}`, '#5aa8ff'); }
+  if (ab === 'rfix') { blob.rf++; toast('Свет восстановлен удалённо', '#5dff8a'); }
+  if (ab === 'trap') { blob.tp++; abilCd = TRAP_CD; toast('Ловушка поставлена. Её видят только агенты Джокера', '#b46cff'); }
+  sendBlob(); sfx.click();
+}
+$('aUse').onclick = doUse; $('aKill').onclick = doKill; $('aSab').onclick = doSab; $('aAbil').onclick = doAbility;
 
+// ---------- 75-tasks.js ----------
 // ====================================================================
 //  TASK MINI-GAMES
 // ====================================================================
@@ -1430,6 +1827,8 @@ function taskVirus(box, done) {
   requestAnimationFrame(step);
 }
 
+
+// ---------- 80-meeting.js ----------
 // ====================================================================
 //  MEETING
 // ====================================================================
@@ -1487,7 +1886,7 @@ function renderMeeting() {
     const dead = arrested(j) && !(showRes && G.rs.who === j);
     const can = !out && !voted && !dead && G.ph === 'meet';
     const cnt = showRes ? (G.rs.v[j] || 0) : 0;
-    const tags = (carriers.includes(j) ? ' 🃏' : '') + (role === 'tr' && mates.includes(j) ? ' 😈' : '');
+    const tags = (carriers.includes(j) ? ' 🃏' : '') + (role === 'tr' && mates.includes(j) ? ' 😈' : '') + (role === 'tr' && infList.includes(j) ? ' ☣' : '');
     return `<button type="button" class="vote ${dead ? 'dead' : ''} ${j === mi ? 'mine' : ''}" data-v="${j}" ${can ? '' : 'disabled'}>
       <img src="${miniAvatar(colorI(j), dead)}" width="44" height="44" alt="">
       <span style="min-width:0"><span class="nm">${esc(nameI(j))}${j === mi ? ' (ты)' : ''}${tags}</span>
@@ -1512,11 +1911,11 @@ function startEject(g) {
   if (r.who < 0) { text = 'Никого не арестовали.'; sub = r.sk ? 'Большинство пропустило голос.' : 'Голоса разделились.'; }
   else {
     const n = nameI(r.who);
-    text = r.tr ? `${n} был агентом Джокера.` : `${n} не был агентом Джокера.`;
-    sub = r.cv ? 'Его обратили: он был заражён и не успел к антидоту.' : (r.inf ? 'Но он был заражён. Арест его спас.' : `В Аркхэме под замком. Агентов Джокера на свободе: ${r.left}`);
-    if (r.tr && !r.cv) sub = `Агентов Джокера на свободе: ${r.left}`;
+    if (r.jest) { text = `${n} был Шутником!`; sub = 'Его арестовали, а значит, он победил. Розыгрыш удался.'; }
+    else if (r.tr) { text = `${n} был агентом Джокера.`; sub = r.cv ? 'Его обратили: он был заражён и не успел к антидоту.' : `Агентов Джокера на свободе: ${r.left}`; }
+    else { text = `${n} не был агентом Джокера.`; sub = r.inf ? 'Но он был заражён. Арест его спас.' : `В Аркхэме под замком. Агентов Джокера на свободе: ${r.left}`; }
   }
-  ejectAnim = { t: 0, who: r.who, ci: r.who >= 0 ? colorI(r.who) : 0, text, sub };
+  ejectAnim = { t: 0, who: r.who, ci: r.who >= 0 ? colorI(r.who) : 0, text, sub, jest: !!r.jest };
   renderMeeting();
   setTimeout(() => { if (G && G.ph === 'eject') { $('meet').hidden = true; sfx.eject(); } }, 2200);
 }
@@ -1526,18 +1925,200 @@ function startEject(g) {
 // ====================================================================
 function showEnd(g) {
   $('splash').hidden = true; clearTimeout(splashT);
-  closeTask(); $('meet').hidden = true; showHud(false); $('endScr').hidden = false; ejectAnim = null;
-  const crewWin = g.win === 'crew', mi = meIdx();
-  const myFinal = mi >= 0 ? (g.rv[mi] === 't' || g.rv[mi] === 'c' ? 'tr' : 'crew') : null;
-  const mine = myFinal === null ? null : (myFinal === 'tr') === !crewWin;
-  $('endTitle').innerHTML = crewWin ? 'ПОБЕДА <span style="color:var(--crew)">БЭТ-АГЕНТОВ</span>' : 'ПОБЕДА <span class="jk">АГЕНТОВ ДЖОКЕРА</span>';
-  $('endSub').textContent = (mine === null ? '' : mine ? 'Ты победил! ' : 'Ты проиграл. ') + (crewWin ? (g.dn >= g.tot ? 'Все задания выполнены, Бэт-пещера спасена.' : 'Все агенты Джокера в Аркхэме.') : 'Зараза победила: агентов Джокера стало не меньше, чем бэт-агентов.');
-  const label = { t: '<b style="color:var(--joker)">агент Джокера</b>', c: '<b style="color:var(--joker)">обращён Джокером</b>', i: '<span style="color:var(--green)">заражён</span>', '': 'бэт-агент' };
-  $('endList').innerHTML = g.pl.map((p, j) => `<span class="pchip"><i style="background:${COLORS[colorI(j)][1]}"></i>${esc(nameI(j))} — ${label[g.rv[j] || '']}</span>`).join('');
+  closeTask(); $('meet').hidden = true; showHud(false); $('endScr').hidden = false; ejectAnim = null; $('miniMap').hidden = true;
+  const mi = meIdx(), rv = g.rv || [];
+  const myTeam = mi >= 0 && rv[mi] ? teamOf(rv[mi][1]) : null;
+  const mine = myTeam === null ? null : myTeam === g.win;
+  const title = { crew: 'ПОБЕДА <span style="color:var(--crew)">БЭТ-АГЕНТОВ</span>', tr: 'ПОБЕДА <span class="jk">АГЕНТОВ ДЖОКЕРА</span>', jest: 'ПОБЕДА <span style="color:#ffb02a">ШУТНИКА</span>' }[g.win];
+  $('endTitle').innerHTML = title;
+  const why = g.win === 'crew' ? (g.dn >= g.tot ? `Все задания выполнены, ${MAP.name} спасена.` : 'Все агенты Джокера в Аркхэме.')
+    : g.win === 'tr' ? 'Зараза победила: агентов Джокера стало не меньше, чем остальных.' : 'Шутник добился ареста и посмеялся над всеми.';
+  $('endSub').textContent = (mine === null ? '' : mine ? 'Ты победил! ' : 'Ты проиграл. ') + why;
+  $('endList').innerHTML = g.pl.map((p, j) => {
+    const [o, f, inf] = rv[j] || ['crew', 'crew', 0], R0 = ROLES[o] || ROLES.crew;
+    let txt = `${R0.icon} ${esc(R0.name)}`;
+    if (teamOf(o) !== 'tr' && teamOf(f) === 'tr') txt += ' → <b style="color:var(--joker)">обращён</b>';
+    if (inf) txt += ' · <span style="color:var(--green)">заражён</span>';
+    return `<span class="pchip ${teamOf(f)}"><i style="background:${COLORS[colorI(j)][1]}"></i>${esc(nameI(j))} — ${txt}</span>`;
+  }).join('');
   $('again').hidden = !amHost();
   mine ? sfx.win() : sfx.lose();
 }
 
+
+// ---------- 90-render.js ----------
+// ====================================================================
+//  RENDER
+// ====================================================================
+let dpr = 1, viewScale = 1;
+function resize() {
+  dpr = Math.min(2, devicePixelRatio || 1);
+  // fill the whole screen in any orientation; phones zoom in so agents stay big
+  const sw = innerWidth, sh = innerHeight, short = Math.min(sw, sh);
+  viewScale = short / (short < 560 ? 420 : 600);
+  W = Math.round(sw / viewScale); H = Math.round(sh / viewScale);
+  canvas.style.width = sw + 'px'; canvas.style.height = sh + 'px';
+  canvas.width = Math.round(sw * dpr); canvas.height = Math.round(sh * dpr);
+  document.body.classList.toggle('small', sw < 700);
+}
+addEventListener('resize', resize);
+function visionR() {
+  if (!G || G.ph === 'lobby' || iAmOut()) return 9999;
+  if (role === 'tr') return VIS.tr;
+  return G.sb > 0 && spec !== 'eng' ? VIS.dark : VIS.crew;
+}
+function render() {
+  const s = viewScale * dpr;
+  ctx.setTransform(s, 0, 0, s, 0, 0);
+  ctx.fillStyle = '#05060b'; ctx.fillRect(0, 0, W, H);
+  if (!code) { menuBackdrop(); return; }
+  const tx = clamp(me.x - W / 2, -40, MW - W + 40), ty = clamp(me.y - H / 2, -40, MH - H + 40);
+  camX += (tx - camX) * .2; camY += (ty - camY) * .2;
+  ctx.save(); ctx.translate(-Math.round(camX), -Math.round(camY));
+  ctx.drawImage(mapCv, 0, 0, MW, MH);
+  drawWorld();
+  ctx.restore();
+  const vr = visionR();
+  if (vr < 9999) {
+    const cx = me.x - camX, cy = me.y - camY;
+    const gr = ctx.createRadialGradient(cx, cy, vr * .55, cx, cy, vr);
+    gr.addColorStop(0, 'rgba(3,4,10,0)'); gr.addColorStop(1, 'rgba(3,4,10,.94)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(3,4,10,.94)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(cx, cy, vr, 0, TAU, true); ctx.fill();
+  }
+  if (G && G.sb > 0 && isCrewSide()) { ctx.fillStyle = `rgba(255,210,31,${.05 + Math.sin(time * 6) * .03})`; ctx.fillRect(0, 0, W, H); }
+  if (G && G.ph === 'play' && isCrewSide() && myInf > 0) {
+    const a = .12 + (1 - myInf / INF_TIME) * .25 + Math.sin(time * (3 + (1 - myInf / INF_TIME) * 6)) * .06;
+    const v = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .85);
+    v.addColorStop(0, 'rgba(60,255,90,0)'); v.addColorStop(1, `rgba(60,255,90,${a})`); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  }
+  if (G && G.ph === 'eject' && ejectAnim) drawEject();
+}
+function drawWorld() {
+  const mi = meIdx(), out = iAmOut(), vr = visionR();
+  const seeable = o => out || dist(me, o) < vr + 20;
+  if (G && G.ph === 'play') {
+    for (const i of myTasks) {
+      if (doneTasks.includes(i)) continue;
+      const s = ST[i], p = .5 + Math.sin(time * 4 + i) * .5;
+      ctx.strokeStyle = role === 'tr' ? `rgba(180,108,255,${.3 + p * .3})` : `rgba(255,210,31,${.5 + p * .5})`; ctx.lineWidth = 3;
+      rr(ctx, s.x - 18, s.y - 18, 36, 36, 8); ctx.stroke();
+      ctx.fillStyle = role === 'tr' ? '#b46cff' : '#ffd21f'; ctx.font = '18px "Russo One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', s.x, s.y + 7);
+    }
+    if (G.sb > 0 && isCrewSide()) { const p = .5 + Math.sin(time * 8) * .5; ctx.strokeStyle = `rgba(255,210,31,${p})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(FIXPT.x, FIXPT.y - 8, 30, 0, TAU); ctx.stroke(); }
+    if (isCrewSide() && myInf > 0) { const p = .5 + Math.sin(time * 8) * .5; ctx.strokeStyle = `rgba(93,255,138,${p})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(ANTI.x, ANTI.y - 10, 34, 0, TAU); ctx.stroke(); }
+    if (myCard()) { const p = .5 + Math.sin(time * 6) * .5; ctx.strokeStyle = `rgba(93,255,138,${p})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(LAB.x, LAB.y, 40, 0, TAU); ctx.stroke(); }
+    const used = (G.em || []).includes(mi);
+    ctx.fillStyle = used ? '#3a3410' : `rgba(255,210,31,${.75 + Math.sin(time * 3) * .25})`; ctx.beginPath(); ctx.arc(TABLE.x, TABLE.y - 4, 18, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save(); ctx.translate(TABLE.x, TABLE.y - 4); batLogo(ctx, 26, '#111'); ctx.restore();
+    // little status lights that make each map feel alive
+    for (const [x, y, c] of MAP.blinks) { const on = Math.sin(time * 3 + x * .07 + y * .03) > 0; ctx.fillStyle = on ? c : 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.arc(x, y, 3, 0, TAU); ctx.fill(); if (on) { ctx.fillStyle = c + '33'; ctx.beginPath(); ctx.arc(x, y, 9, 0, TAU); ctx.fill(); } }
+    // clue cards on the floor
+    for (const c of G.cards || []) if (c[3] < 0 && seeable({ x: c[0], y: c[1] })) drawCard(ctx, c[0], c[1] + Math.sin(time * 3 + c[2]) * 2, (c[2] * 1.7) % 1 - .5);
+  }
+  for (const f of fx) {
+    const k = f.t / 1.4, c = f.k === 'inf' ? '93,255,138' : '90,168,255';
+    ctx.strokeStyle = `rgba(${c},${1 - k})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(f.x, f.y - 10, 10 + k * 70, 0, TAU); ctx.stroke();
+    ctx.fillStyle = `rgba(${c},${(1 - k) * .35})`; ctx.beginPath(); ctx.arc(f.x, f.y - 10, 20 + k * 40, 0, TAU); ctx.fill();
+    if (f.k !== 'inf') { ctx.globalAlpha = 1 - k; ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(f.k === 'vac' ? '💉' : '🛡', f.x, f.y - 40 - k * 20); ctx.globalAlpha = 1; }
+  }
+  if (role === 'tr' && G && G.ph === 'play') for (const [x, y] of teamTraps) drawTrap(ctx, x, y, time);
+  const carriers = G && G.cards ? G.cards.filter(c => c[3] >= 0).map(c => c[3]) : [];
+  const list = [];
+  for (const [peer, o] of others) {
+    const j = idxOf(peer), jailed = j >= 0 && arrested(j) && G.ph !== 'lobby';
+    if (jailed && !out) continue;
+    if (!seeable(o)) continue;
+    list.push({ y: o.y, j, o, jailed });
+  }
+  list.push({ y: me.y, j: mi, o: me, jailed: arrested(mi) && G && G.ph !== 'lobby', self: true });
+  list.sort((a, b) => a.y - b.y);
+  for (const a of list) {
+    const ci = a.self ? myColor : a.o.ci;
+    const sick = a.self && isCrewSide() && myInf > 0;
+    const grin = role === 'tr' && G && G.ph !== 'lobby' && (a.self || mates.includes(a.j));
+    drawAgent(ctx, a.o.x, a.o.y, ci, { facing: a.o.facing, wp: a.o.wp, moving: a.o.moving, t: time, ghost: a.jailed, jail: a.jailed, sick, grin });
+    if (role === 'tr' && infList.includes(a.j) && G && G.ph === 'play') { ctx.fillStyle = '#5dff8a'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☣', a.o.x - 14, a.o.y - 50); }
+    if (carriers.includes(a.j) && G && G.ph === 'play') drawCard(ctx, a.o.x + 14, a.o.y - 52 + Math.sin(time * 4) * 2, .25, .8);
+    const nm = a.self ? myName : (a.o.n || nameI(a.j));
+    ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(nm, a.o.x, a.o.y - 44);
+    ctx.fillStyle = grin ? '#d59aff' : a.jailed ? '#aab' : '#fff';
+    ctx.fillText(nm, a.o.x, a.o.y - 44);
+  }
+  const u = useTarget();
+  if (u && G && G.ph === 'play') {
+    const t = 'E — ' + u.t;
+    ctx.font = '600 13px Inter, sans-serif'; const w = ctx.measureText(t).width + 18;
+    ctx.fillStyle = 'rgba(10,12,24,.85)'; rr(ctx, me.x - w / 2, me.y + 20, w, 24, 8); ctx.fill();
+    ctx.fillStyle = '#ffd21f'; ctx.textAlign = 'center'; ctx.fillText(t, me.x, me.y + 37);
+  }
+}
+const stars = Array.from({ length: 220 }, () => ({ x: Math.random() * 2400, y: Math.random() * 1600, s: Math.random() * 1.6 + .3 }));
+function menuBackdrop() {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b0820'); g.addColorStop(1, '#05060b');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (const s of stars) { ctx.fillStyle = `rgba(255,255,255,${.3 + Math.sin(time * 2 + s.x) * .2})`; ctx.fillRect(s.x % W, s.y % H, s.s, s.s); }
+  const gap = Math.min(107, W / 7.5);
+  for (let i = 0; i < 7; i++) {
+    const x = W / 2 + (i - 3) * gap, y = H - 70 + Math.sin(time * 2 + i) * 3;
+    drawAgent(ctx, x, y, [0, 1, 2, 3, 6, 7, 8][i], { scale: Math.min(1.9, gap / 56), t: time + i, facing: i < 4 ? 1 : -1, grin: i === 4 && Math.sin(time * 1.3) > .6, sick: i === 2 });
+  }
+}
+function drawEject() {
+  const a = ejectAnim, t = a.t, gy = H * .72;
+  ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, W, H);
+  for (const s of stars) { const x = ((s.x - t * 60 * s.s) % W + W) % W; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(x, s.y % H, s.s, s.s); }
+  // Arkham on the horizon
+  ctx.fillStyle = '#0e1020'; ctx.fillRect(0, gy, W, H - gy);
+  ctx.fillStyle = '#161a30'; for (let x = 20, i = 0; x < W; x += 100, i++) ctx.fillRect(x, gy - 50 - (i % 3) * 30, 70, H);
+  ctx.strokeStyle = '#2a3050'; ctx.lineWidth = 6; for (let x = 0; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + 90); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(255,210,31,.8)'; ctx.font = '22px "Russo One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('АРКХЭМ', W / 2, gy - 95);
+  const bx = W * .78, by = H * .16;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const sg = ctx.createRadialGradient(bx, by, 10, bx, by, 100); sg.addColorStop(0, 'rgba(255,236,170,.35)'); sg.addColorStop(1, 'rgba(255,236,170,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(bx, by, 100, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(bx, by); batLogo(ctx, 100, 'rgba(8,8,16,.8)'); ctx.restore();
+  if (a.who >= 0) {
+    const k = Math.min(1, t / 3.5), x = W * .12 + k * (W * .38), y = gy + 40;
+    drawAgent(ctx, x, y, a.ci, { scale: 2.2, t, moving: k < 1, wp: t * 10, jail: k >= 1 });
+    if (k >= 1) { ctx.strokeStyle = '#8a90a8'; ctx.lineWidth = 4; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(W / 2 + i * 14, gy - 50); ctx.lineTo(W / 2 + i * 14, gy + 70); ctx.stroke(); } }
+  }
+  const n = Math.min(a.text.length, Math.floor(t * 22)), fs = Math.min(30, W / 16);
+  ctx.textAlign = 'center'; ctx.font = `${fs}px "Russo One", sans-serif`; ctx.fillStyle = '#fff';
+  ctx.fillText(a.text.slice(0, n), W / 2, H * .36);
+  if (t > a.text.length / 22 + .3) { ctx.font = '600 15px Inter, sans-serif'; ctx.fillStyle = '#9aa3c0'; ctx.fillText(a.sub, W / 2, H * .36 + 34); }
+}
+
+let last = performance.now();
+function frame(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  try { update(dt); render(); drawMiniMap(); } catch (e) { console.error(e); }
+  requestAnimationFrame(frame);
+}
+
+
+// ---- full-screen map overlay (M or the map button)
+function drawMiniMap() {
+  const box = $('miniMap'); if (box.hidden) return;
+  const cv = $('mmCan'), g = cv.getContext('2d');
+  const maxW = Math.min(innerWidth - 32, 900), maxH = innerHeight - 120, s = Math.min(maxW / MW, maxH / MH);
+  const w = Math.round(MW * s), h = Math.round(MH * s), d = Math.min(2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+  g.setTransform(d, 0, 0, d, 0, 0); g.drawImage(mapCv, 0, 0, w, h);
+  g.fillStyle = 'rgba(5,6,12,.35)'; g.fillRect(0, 0, w, h);
+  g.textAlign = 'center';
+  for (const r of ROOMS) { g.font = `${Math.max(10, 15 * s * 1.6)}px "Russo One", sans-serif`; g.fillStyle = 'rgba(255,255,255,.75)'; g.fillText(r.name, (r.x + r.w / 2) * s, (r.y + r.h / 2) * s); }
+  const mark = (p, txt, col) => { g.font = '16px sans-serif'; g.fillStyle = col; g.beginPath(); g.arc(p.x * s, p.y * s, 11, 0, TAU); g.fill(); g.fillStyle = '#000'; g.fillText(txt, p.x * s, p.y * s + 5); };
+  mark(ANTI, '💉', '#5dff8a'); mark(LAB, '🔬', '#5aa8ff'); mark(FIXPT, '⚡', '#ffd21f'); mark(TABLE, '🦇', '#ffd21f');
+  if (G && G.ph === 'play') for (const i of myTasks) if (!doneTasks.includes(i)) { g.fillStyle = role === 'tr' || role === 'jest' ? '#b46cff' : '#ffd21f'; g.font = '15px "Russo One", sans-serif'; g.fillText('!', ST[i].x * s, ST[i].y * s + 5); }
+  const p = .5 + Math.sin(time * 6) * .5;
+  g.strokeStyle = `rgba(255,255,255,${.5 + p * .5})`; g.lineWidth = 2; g.beginPath(); g.arc(me.x * s, me.y * s, 8 + p * 4, 0, TAU); g.stroke();
+  g.fillStyle = COLORS[myColor][1]; g.beginPath(); g.arc(me.x * s, me.y * s, 6, 0, TAU); g.fill();
+}
+
+// ---------- 95-main.js ----------
 // ====================================================================
 //  INPUT
 // ====================================================================
@@ -1646,157 +2227,10 @@ function update(dt) {
   updateButtons();
   if (!code) renderGamesList(); else renderLobby();
   // infection banner
-  const ib = $('infBanner'), showInf = G && G.ph === 'play' && role === 'crew' && myInf > 0 && !arrested(meIdx());
+  const ib = $('infBanner'), showInf = G && G.ph === 'play' && isCrewSide() && myInf > 0 && !arrested(meIdx());
   ib.hidden = !showInf;
   if (showInf) { const t = `<b>☣ ${Math.ceil(myInf)} с</b>Ты заражён! Прими антидот в медблоке 💉`; if (ib.innerHTML !== t) ib.innerHTML = t; }
   if (G && G.ph === 'play') renderHud();
-}
-
-// ====================================================================
-//  RENDER
-// ====================================================================
-let dpr = 1, viewScale = 1;
-function resize() {
-  dpr = Math.min(2, devicePixelRatio || 1);
-  // fill the whole screen in any orientation; phones zoom in so agents stay big
-  const sw = innerWidth, sh = innerHeight, short = Math.min(sw, sh);
-  viewScale = short / (short < 560 ? 420 : 600);
-  W = Math.round(sw / viewScale); H = Math.round(sh / viewScale);
-  canvas.style.width = sw + 'px'; canvas.style.height = sh + 'px';
-  canvas.width = Math.round(sw * dpr); canvas.height = Math.round(sh * dpr);
-  document.body.classList.toggle('small', sw < 700);
-}
-addEventListener('resize', resize);
-function visionR() {
-  if (!G || G.ph === 'lobby' || iAmOut()) return 9999;
-  if (role === 'tr') return VIS.tr;
-  return G.sb > 0 ? VIS.dark : VIS.crew;
-}
-function render() {
-  const s = viewScale * dpr;
-  ctx.setTransform(s, 0, 0, s, 0, 0);
-  ctx.fillStyle = '#05060b'; ctx.fillRect(0, 0, W, H);
-  if (!code) { menuBackdrop(); return; }
-  const tx = clamp(me.x - W / 2, -40, MW - W + 40), ty = clamp(me.y - H / 2, -40, MH - H + 40);
-  camX += (tx - camX) * .2; camY += (ty - camY) * .2;
-  ctx.save(); ctx.translate(-Math.round(camX), -Math.round(camY));
-  ctx.drawImage(mapCv, 0, 0, MW, MH);
-  drawWorld();
-  ctx.restore();
-  const vr = visionR();
-  if (vr < 9999) {
-    const cx = me.x - camX, cy = me.y - camY;
-    const gr = ctx.createRadialGradient(cx, cy, vr * .55, cx, cy, vr);
-    gr.addColorStop(0, 'rgba(3,4,10,0)'); gr.addColorStop(1, 'rgba(3,4,10,.94)');
-    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(3,4,10,.94)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(cx, cy, vr, 0, TAU, true); ctx.fill();
-  }
-  if (G && G.sb > 0 && role === 'crew') { ctx.fillStyle = `rgba(255,210,31,${.05 + Math.sin(time * 6) * .03})`; ctx.fillRect(0, 0, W, H); }
-  if (G && G.ph === 'play' && role === 'crew' && myInf > 0) {
-    const a = .12 + (1 - myInf / INF_TIME) * .25 + Math.sin(time * (3 + (1 - myInf / INF_TIME) * 6)) * .06;
-    const v = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .85);
-    v.addColorStop(0, 'rgba(60,255,90,0)'); v.addColorStop(1, `rgba(60,255,90,${a})`); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-  }
-  if (G && G.ph === 'eject' && ejectAnim) drawEject();
-}
-function drawWorld() {
-  const mi = meIdx(), out = iAmOut(), vr = visionR();
-  const seeable = o => out || dist(me, o) < vr + 20;
-  if (G && G.ph === 'play') {
-    for (const i of myTasks) {
-      if (doneTasks.includes(i)) continue;
-      const s = ST[i], p = .5 + Math.sin(time * 4 + i) * .5;
-      ctx.strokeStyle = role === 'tr' ? `rgba(180,108,255,${.3 + p * .3})` : `rgba(255,210,31,${.5 + p * .5})`; ctx.lineWidth = 3;
-      rr(ctx, s.x - 18, s.y - 18, 36, 36, 8); ctx.stroke();
-      ctx.fillStyle = role === 'tr' ? '#b46cff' : '#ffd21f'; ctx.font = '18px "Russo One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', s.x, s.y + 7);
-    }
-    if (G.sb > 0 && role === 'crew') { const p = .5 + Math.sin(time * 8) * .5; ctx.strokeStyle = `rgba(255,210,31,${p})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(FIXPT.x, FIXPT.y - 8, 30, 0, TAU); ctx.stroke(); }
-    if (role === 'crew' && myInf > 0) { const p = .5 + Math.sin(time * 8) * .5; ctx.strokeStyle = `rgba(93,255,138,${p})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(ANTI.x, ANTI.y - 10, 34, 0, TAU); ctx.stroke(); }
-    if (myCard()) { const p = .5 + Math.sin(time * 6) * .5; ctx.strokeStyle = `rgba(93,255,138,${p})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(LAB.x, LAB.y, 40, 0, TAU); ctx.stroke(); }
-    const used = (G.em || []).includes(mi);
-    ctx.fillStyle = used ? '#3a3410' : `rgba(255,210,31,${.75 + Math.sin(time * 3) * .25})`; ctx.beginPath(); ctx.arc(TABLE.x, TABLE.y - 4, 18, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.save(); ctx.translate(TABLE.x, TABLE.y - 4); batLogo(ctx, 26, '#111'); ctx.restore();
-    // clue cards on the floor
-    for (const c of G.cards || []) if (c[3] < 0 && seeable({ x: c[0], y: c[1] })) drawCard(ctx, c[0], c[1] + Math.sin(time * 3 + c[2]) * 2, (c[2] * 1.7) % 1 - .5);
-  }
-  for (const f of fx) {
-    const k = f.t / 1.4;
-    ctx.strokeStyle = `rgba(93,255,138,${1 - k})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(f.x, f.y - 10, 10 + k * 70, 0, TAU); ctx.stroke();
-    ctx.fillStyle = `rgba(93,255,138,${(1 - k) * .35})`; ctx.beginPath(); ctx.arc(f.x, f.y - 10, 20 + k * 40, 0, TAU); ctx.fill();
-  }
-  const carriers = G && G.cards ? G.cards.filter(c => c[3] >= 0).map(c => c[3]) : [];
-  const list = [];
-  for (const [peer, o] of others) {
-    const j = idxOf(peer), jailed = j >= 0 && arrested(j) && G.ph !== 'lobby';
-    if (jailed && !out) continue;
-    if (!seeable(o)) continue;
-    list.push({ y: o.y, j, o, jailed });
-  }
-  list.push({ y: me.y, j: mi, o: me, jailed: arrested(mi) && G && G.ph !== 'lobby', self: true });
-  list.sort((a, b) => a.y - b.y);
-  for (const a of list) {
-    const ci = a.self ? myColor : a.o.ci;
-    const sick = a.self && role === 'crew' && myInf > 0;
-    const grin = role === 'tr' && G && G.ph !== 'lobby' && (a.self || mates.includes(a.j));
-    drawAgent(ctx, a.o.x, a.o.y, ci, { facing: a.o.facing, wp: a.o.wp, moving: a.o.moving, t: time, ghost: a.jailed, jail: a.jailed, sick, grin });
-    if (role === 'tr' && infList.includes(a.j) && G && G.ph === 'play') { ctx.fillStyle = '#5dff8a'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('☣', a.o.x - 14, a.o.y - 50); }
-    if (carriers.includes(a.j) && G && G.ph === 'play') drawCard(ctx, a.o.x + 14, a.o.y - 52 + Math.sin(time * 4) * 2, .25, .8);
-    const nm = a.self ? myName : (a.o.n || nameI(a.j));
-    ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'center';
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.strokeText(nm, a.o.x, a.o.y - 44);
-    ctx.fillStyle = grin ? '#d59aff' : a.jailed ? '#aab' : '#fff';
-    ctx.fillText(nm, a.o.x, a.o.y - 44);
-  }
-  const u = useTarget();
-  if (u && G && G.ph === 'play') {
-    const t = 'E — ' + u.t;
-    ctx.font = '600 13px Inter, sans-serif'; const w = ctx.measureText(t).width + 18;
-    ctx.fillStyle = 'rgba(10,12,24,.85)'; rr(ctx, me.x - w / 2, me.y + 20, w, 24, 8); ctx.fill();
-    ctx.fillStyle = '#ffd21f'; ctx.textAlign = 'center'; ctx.fillText(t, me.x, me.y + 37);
-  }
-}
-const stars = Array.from({ length: 220 }, () => ({ x: Math.random() * 2400, y: Math.random() * 1600, s: Math.random() * 1.6 + .3 }));
-function menuBackdrop() {
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b0820'); g.addColorStop(1, '#05060b');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  for (const s of stars) { ctx.fillStyle = `rgba(255,255,255,${.3 + Math.sin(time * 2 + s.x) * .2})`; ctx.fillRect(s.x % W, s.y % H, s.s, s.s); }
-  const gap = Math.min(107, W / 7.5);
-  for (let i = 0; i < 7; i++) {
-    const x = W / 2 + (i - 3) * gap, y = H - 70 + Math.sin(time * 2 + i) * 3;
-    drawAgent(ctx, x, y, [0, 1, 2, 3, 6, 7, 8][i], { scale: Math.min(1.9, gap / 56), t: time + i, facing: i < 4 ? 1 : -1, grin: i === 4 && Math.sin(time * 1.3) > .6, sick: i === 2 });
-  }
-}
-function drawEject() {
-  const a = ejectAnim, t = a.t, gy = H * .72;
-  ctx.fillStyle = '#05060f'; ctx.fillRect(0, 0, W, H);
-  for (const s of stars) { const x = ((s.x - t * 60 * s.s) % W + W) % W; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(x, s.y % H, s.s, s.s); }
-  // Arkham on the horizon
-  ctx.fillStyle = '#0e1020'; ctx.fillRect(0, gy, W, H - gy);
-  ctx.fillStyle = '#161a30'; for (let x = 20, i = 0; x < W; x += 100, i++) ctx.fillRect(x, gy - 50 - (i % 3) * 30, 70, H);
-  ctx.strokeStyle = '#2a3050'; ctx.lineWidth = 6; for (let x = 0; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + 90); ctx.stroke(); }
-  ctx.fillStyle = 'rgba(255,210,31,.8)'; ctx.font = '22px "Russo One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('АРКХЭМ', W / 2, gy - 95);
-  const bx = W * .78, by = H * .16;
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const sg = ctx.createRadialGradient(bx, by, 10, bx, by, 100); sg.addColorStop(0, 'rgba(255,236,170,.35)'); sg.addColorStop(1, 'rgba(255,236,170,0)');
-  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(bx, by, 100, 0, TAU); ctx.fill(); ctx.restore();
-  ctx.save(); ctx.translate(bx, by); batLogo(ctx, 100, 'rgba(8,8,16,.8)'); ctx.restore();
-  if (a.who >= 0) {
-    const k = Math.min(1, t / 3.5), x = W * .12 + k * (W * .38), y = gy + 40;
-    drawAgent(ctx, x, y, a.ci, { scale: 2.2, t, moving: k < 1, wp: t * 10, jail: k >= 1 });
-    if (k >= 1) { ctx.strokeStyle = '#8a90a8'; ctx.lineWidth = 4; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(W / 2 + i * 14, gy - 50); ctx.lineTo(W / 2 + i * 14, gy + 70); ctx.stroke(); } }
-  }
-  const n = Math.min(a.text.length, Math.floor(t * 22)), fs = Math.min(30, W / 16);
-  ctx.textAlign = 'center'; ctx.font = `${fs}px "Russo One", sans-serif`; ctx.fillStyle = '#fff';
-  ctx.fillText(a.text.slice(0, n), W / 2, H * .36);
-  if (t > a.text.length / 22 + .3) { ctx.font = '600 15px Inter, sans-serif'; ctx.fillStyle = '#9aa3c0'; ctx.fillText(a.sub, W / 2, H * .36 + 34); }
-}
-
-let last = performance.now();
-function frame(t) {
-  const dt = Math.min(.05, (t - last) / 1000); last = t;
-  try { update(dt); render(); } catch (e) { console.error(e); }
-  requestAnimationFrame(frame);
 }
 
 // ====================================================================
@@ -1813,5 +2247,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderMap)
     : '<span class="dot off"></span><span>Онлайн недоступен здесь: игры видны только во вкладках этого браузера.</span>';
   if (Net.real && Net.online.onConnection) Net.online.onConnection(c => { if (!c && code && !botMode()) toast('Связь потеряна, переподключаемся…'); }, () => {});
 })();
+
 })();
 </script>
